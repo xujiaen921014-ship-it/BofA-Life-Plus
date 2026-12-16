@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BofA Life｜行動銀行互動概念原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Design Tokens — Classic Bank of America Mobile Banking Palette
+       ========================================================================== */
+    :root {
+      --navy: #012169;
+      --navy-dark: #001545;
+      --navy-soft: #EEF2FA;
+      --red: #E31837;
+      --red-dark: #B9132C;
+      --red-soft: #FFF1F3;
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --radius-lg: 16px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 8px rgba(1, 33, 105, 0.05);
+      --shadow-phone: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #E2E8F0;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; }
+
+    /* ==========================================================================
+       Desktop Phone Frame & Mobile Edge-to-Edge Full-Screen Viewport
+       ========================================================================== */
+    .stage {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+      background: #E5E9F0;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      height: min(868px, calc(100dvh - 36px));
+      background: var(--bg);
+      border-radius: 42px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 0 0 8px #111827;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       iOS-Style Top Slide-In Push Notification Toast
+       ========================================================================== */
+    .ios-push {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translate(-50%, -180%);
+      width: calc(100% - 20px);
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 32px rgba(1, 33, 105, 0.24);
+      z-index: 80;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .ios-push.show {
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================================================
+       Reference-Matched Deep Navy Header + iOS Status Bar + Dynamic Island
+       ========================================================================== */
+    .top-header {
+      background: #012169;
+      color: #FFFFFF;
+      padding: 10px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex-shrink: 0;
+      z-index: 35;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(1, 33, 105, 0.18);
+    }
+
+    .ios-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 24px;
+      padding: 0 4px;
+    }
+
+    .ios-time {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #FFFFFF;
+    }
+
+    .dynamic-island {
+      width: 96px;
+      height: 24px;
+      background: #0A0A0A;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .di-camera {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #334155 0%, #0F172A 65%, #000000 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ios-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #FFFFFF;
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .brand-wordmark-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .brand-life-badge {
+      background: #E31837;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 7px;
+      line-height: 1.35;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(227, 24, 55, 0.35);
+    }
+
+    .header-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .age-pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .age-pill-trigger:hover,
+    .age-pill-trigger:active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .bell-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .bell-circle-btn:hover,
+    .bell-circle-btn:active {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .header-greeting {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.2px;
+      margin-top: -2px;
+    }
+
+    /* Age & Randomizer Popover Dropdown */
+    .age-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 274px;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(1, 33, 105, 0.26);
+      z-index: 70;
+    }
+
+    .age-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+    }
+
+    .pop-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pop-age-input {
+      width: 54px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       Core Layout, Cards, Badges, Buttons & Sliders
+       ========================================================================== */
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .title-sm {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .text-xs {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .amount-xl {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-navy {
+      background: linear-gradient(145deg, #012169 0%, #0A328C 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 10px 24px rgba(1, 33, 105, 0.22);
+    }
+
+    .card-accent {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #DBEAFE;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-navy { background: var(--navy); color: #FFFFFF; }
+    .badge-navy-soft { background: var(--navy-soft); color: var(--navy); }
+    .badge-red { background: var(--red); color: #FFFFFF; }
+    .badge-red-soft { background: var(--red-soft); color: var(--red); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-gray { background: #F1F5F9; color: var(--muted); }
+
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-red { background: var(--red); color: #FFFFFF; box-shadow: 0 4px 12px rgba(227, 24, 55, 0.24); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; box-shadow: 0 4px 12px rgba(1, 33, 105, 0.2); }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1.5px solid #CBD5E1; }
+
+    .ext-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #CBD5E1;
+    }
+
+    .callout-navy {
+      background: #EFF6FF;
+      border-left: 3.5px solid var(--navy);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #1E3A8A;
+      line-height: 1.45;
+    }
+
+    .callout-amber {
+      background: var(--amber-soft);
+      border-left: 3.5px solid #D97706;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #92400E;
+      line-height: 1.45;
+    }
+
+    .callout-green {
+      background: var(--green-soft);
+      border-left: 3.5px solid var(--green);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #065F46;
+      line-height: 1.45;
+    }
+
+    .trial-pill {
+      margin-top: 8px;
+      background: rgba(227, 24, 55, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FEF3C7;
+      line-height: 1.4;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.green { background: #10B981; }
+    .progress-fill.red { background: var(--red); }
+
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .slider-control:last-child { margin-bottom: 0; }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .num-input-box {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 2px 7px;
+    }
+
+    .num-prefix, .num-suffix {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .num-input {
+      width: 72px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: right;
+      outline: none;
+    }
+
+    .num-input.sm { width: 46px; }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Persistent Collapsible Erica Bar */
+    .erica-bar {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      box-shadow: 0 -4px 12px rgba(1, 33, 105, 0.05);
+      z-index: 25;
+    }
+
+    .erica-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--red) 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .erica-content { flex: 1; min-width: 0; }
+    .erica-meta { display: flex; align-items: center; gap: 5px; margin-bottom: 1px; }
+    .erica-name { font-size: 11px; font-weight: 800; color: var(--navy); }
+    .erica-tag { font-size: 9.5px; font-weight: 700; color: var(--muted); background: #F1F5F9; padding: 1px 5px; border-radius: 4px; }
+    .erica-text { font-size: 11px; color: var(--text); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .erica-cta { background: var(--navy); color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+    .erica-toggle { font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 4px; flex-shrink: 0; }
+
+    /* Fixed 5-Tab Bottom Navigation */
+    .bottom-nav {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px calc(8px + env(safe-area-inset-bottom, 0px));
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active { color: var(--red); }
+
+    /* Credit Card Visuals (Matched to Reference Screenshot) */
+    .cc-card {
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      min-height: 174px;
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(1, 33, 105, 0.24);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cc-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
+      pointer-events: none;
+    }
+
+    .cc-youth {
+      background: linear-gradient(122deg, #C8102E 0%, #DF1B38 48%, #0E174D 100%);
+    }
+
+    .cc-premium {
+      background: linear-gradient(122deg, #012169 0%, #1B3B8C 55%, #1E293B 100%);
+    }
+
+    .cc-elite {
+      background: linear-gradient(122deg, #0B1120 0%, #1E293B 54%, #012169 100%);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .cc-chip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 14px;
+    }
+
+    .cc-chip {
+      width: 40px;
+      height: 29px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #F6D884 0%, #D9A436 52%, #B57E1B 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42), 0 1px 3px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .cc-chip::before {
+      content: "";
+      position: absolute;
+      inset: 6px 8px;
+      border: 1px solid rgba(120, 74, 8, 0.38);
+      border-radius: 3px;
+    }
+
+    .cc-number {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .cc-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(1, 33, 105, 0.3);
+      cursor: pointer;
+    }
+
+    .range-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(1, 33, 105, 0.3);
+      cursor: pointer;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Chips & Segmented Controls */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .chip.selected {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Tasks & Tiers */
+    .task-item {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .task-item.done { background: var(--green-soft); border-color: #A7F3D0; }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #fff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .task-item.done .task-check { background: var(--green); border-color: var(--green); }
+
+    .tier-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      background: #FFFFFF;
+    }
+
+    .tier-card.formal-active { border-color: var(--navy); background: #F8FAFF; }
+    .tier-card.trial-active { border-color: var(--red); background: #FFF9FA; }
+
+    .perk-list {
+      list-style: none;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .perk-list li {
+      font-size: 11px;
+      color: var(--text);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .perk-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .acct-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .acct-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Bottom Toast */
+    .toast {
+      position: absolute;
+      bottom: 126px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      z-index: 60;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { display: flex; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 33, 105, 0.68);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    .push-preview-card {
+      background: #F8FAFC;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 12px rgba(1, 33, 105, 0.08);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+    }
+
+    .drawer-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       Mobile Viewport (<= 499px): Edge-to-Edge Native App Layout
+       ========================================================================== */
+    @media (max-width: 499px) {
+      .stage { padding: 0; display: block; background: var(--bg); }
+      .phone-frame {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .ios-statusbar { display: none; }
+      .ios-push { top: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       INITIAL POP-UP CUSTOMIZATION NOTIFICATION MODAL (Opens on First Load)
+       ======================================================================== -->
+  <div id="welcome-modal" class="modal-backdrop open" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge badge-navy">BofA Life 客製化推播</span>
+          <span class="badge badge-red-soft">Erica 智慧洞察</span>
+        </div>
+        <button type="button" onclick="enterBofALife()" style="font-size:12px;font-weight:800;color:var(--muted);">略過 ✕</button>
+      </div>
+
+      <h2 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">
+        歡迎體驗 BofA Life 個人化行動銀行
+      </h2>
+      <p class="text-xs" style="margin-bottom:12px;">
+        先選擇模擬年齡或隨機產生財務現況，即時預覽 Erica 依您的資產與人生階段推送的專屬通知：
+      </p>
+
+      <!-- Age Slider + Presets -->
+      <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px 11px;margin-bottom:10px;">
+        <div class="slider-control" style="margin-bottom:8px;">
+          <div class="slider-header">
+            <span class="slider-label">自訂模擬年齡（18–75 歲）</span>
+            <div class="num-input-box">
+              <input id="w-age-num" type="number" min="18" max="75" class="num-input sm" value="28" oninput="syncWelcomeAge(this.value, 'number')" />
+              <span class="num-suffix">歲</span>
+            </div>
+          </div>
+          <input id="w-age-sl" type="range" class="range-slider" min="18" max="75" step="1" value="28" oninput="syncWelcomeAge(this.value, 'slider')" />
+        </div>
+
+        <div class="row-between" style="gap:6px;">
+          <div class="chip-group" style="gap:5px;">
+            <button type="button" class="chip" onclick="applyWelcomePreset(22)">22 歲</button>
+            <button type="button" class="chip" onclick="applyWelcomePreset(28)">28 歲</button>
+            <button type="button" class="chip" onclick="applyWelcomePreset(58)">58 歲</button>
+          </div>
+          <button type="button" class="btn btn-outline" style="width:auto;padding:5px 9px;font-size:11px;" onclick="randomizeWelcomeConditions()">
+            🎲 隨機生成現況條件
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Snapshot of Generated Conditions -->
+      <div id="w-snapshot" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px;text-align:center;">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:6px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">BofA 存款</div>
+          <strong id="w-dep" style="font-size:12px;color:var(--navy);">$18,000</strong>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:6px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">Merrill 投資</div>
+          <strong id="w-mer" style="font-size:12px;color:var(--green);">$0</strong>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:6px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">目前等級</div>
+          <strong id="w-tier" style="font-size:11.5px;color:var(--red);">Member</strong>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:11px;text-align:center;">
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:5px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">外部可轉入資產</div>
+          <strong id="w-ext" style="font-size:11.5px;color:var(--text);">$12,000</strong>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:5px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">年收入 / 總負債</div>
+          <strong id="w-inc-debt" style="font-size:10.5px;color:var(--text);">$62K / $45K</strong>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:5px 4px;">
+          <div style="font-size:9.5px;color:var(--muted);">月生活費 / 月刷卡</div>
+          <strong id="w-exp-sp" style="font-size:10.5px;color:var(--text);">$2.4K / $1.5K</strong>
+        </div>
+      </div>
+
+      <!-- Live Preview of Customized Push Notification Card -->
+      <div class="push-preview-card" style="margin-bottom:14px;">
+        <div class="row-between" style="margin-bottom:5px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="erica-avatar" style="width:24px;height:24px;font-size:11px;">E</div>
+            <strong style="font-size:11.5px;color:var(--navy);">Bank of America • Erica</strong>
+          </div>
+          <span style="font-size:10px;color:var(--muted);">剛剛</span>
+        </div>
+        <div id="w-push-title" style="font-size:12.5px;font-weight:800;color:var(--text);margin-bottom:3px;"></div>
+        <div id="w-push-body" class="text-xs" style="color:#334155;"></div>
+      </div>
+
+      <button type="button" class="btn btn-red" style="padding:11px;font-size:13px;" onclick="enterBofALife()">
+        進入我的 BofA Life →
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Top-Right 💡 Strategy & Financial Formula Modal
+       ======================================================================== -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="badge badge-navy">概念驗證原型 / 模擬測試數據</span>
+        <button type="button" onclick="closeModal('info-modal')" style="font-size:12px;font-weight:800;color:var(--red);">關閉 ✕</button>
+      </div>
+      <h2 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px;">
+        BofA Life 策略與效益成本試算
+      </h2>
+      <p class="text-xs" style="margin-bottom:10px;">
+        本網頁為 Fintech 專案之互動概念原型（Proof of Concept），所有金額與情境皆為系統隨機或自訂之模擬測試資料，不涉及真實客戶個資。
+      </p>
+
+      <div class="callout-navy" style="margin-bottom:10px;">
+        <strong>Cashback-to-Investment 效益與成本公式：</strong><br/>
+        • <strong>總效益</strong> ＝ 期初已達標人數 × AUM × 年管理費率 ＋ 期初未達標人數 × 啟用率 × AUM × 年管理費率 × (平均投資月數 ÷ 12)<br/>
+        • <strong>總成本</strong> ＝ 系統與法遵建置維運費 ＋ 管理費率折扣成本<br/>
+        • <strong>管理費率折扣成本</strong> ＝ 享折扣人數 × 平均資產 × 折扣差額 × (月數 ÷ 12)（僅低於 0.45% 時計算）
+      </div>
+
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;padding:11px;margin-bottom:12px;">
+        <div class="title-sm" style="margin-bottom:4px;">互動式效益成本試算器</div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>期初已達標人數</label>
+            <input id="c-active" type="number" class="form-input" value="2000" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>期初未達標人數</label>
+            <input id="c-pending" type="number" class="form-input" value="8000" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>未達標啟用率 (%)</label>
+            <input id="c-conv" type="number" class="form-input" value="25" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>平均投資 AUM ($)</label>
+            <input id="c-aum" type="number" class="form-input" value="1200" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>年管理費率 (%)</label>
+            <input id="c-fee" type="number" step="0.01" class="form-input" value="0.45" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>新啟用平均投資月數</label>
+            <input id="c-months" type="number" min="1" max="12" class="form-input" value="6" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>系統與法遵建置維運費 ($)</label>
+            <input id="c-sys" type="number" class="form-input" value="10000" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>享折扣人數（低於 0.45%）</label>
+            <input id="c-disc-users" type="number" class="form-input" value="400" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>平均折扣差額 (%)</label>
+            <input id="c-disc-diff" type="number" step="0.01" class="form-input" value="0.10" oninput="calcFormula()" />
+          </div>
+          <div class="calc-field">
+            <label>折扣計費月數</label>
+            <input id="c-disc-months" type="number" min="1" max="12" class="form-input" value="6" oninput="calcFormula()" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px;text-align:center;">
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 3px;">
+            <div style="font-size:9.5px;color:var(--muted);">總效益</div>
+            <div id="out-ben" style="font-size:12px;font-weight:800;color:var(--green);">$16,200</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 3px;">
+            <div style="font-size:9.5px;color:var(--muted);">總成本</div>
+            <div id="out-cost" style="font-size:12px;font-weight:800;color:var(--red);">$10,240</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 3px;">
+            <div style="font-size:9.5px;color:var(--muted);">淨效益</div>
+            <div id="out-net" style="font-size:12px;font-weight:800;color:var(--navy);">$5,960</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 3px;">
+            <div style="font-size:9.5px;color:var(--muted);">預估 ROI</div>
+            <div id="out-roi" style="font-size:12px;font-weight:800;color:var(--amber);">58.2%</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline" onclick="resetAllDemo()">
+        ↺ 重設所有模擬狀態
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Merrill Advisor Booking Modal
+       ======================================================================== -->
+  <div id="advisor-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span class="badge badge-navy">Merrill Edge 理財中心導流</span>
+        <button type="button" onclick="closeModal('advisor-modal')" style="font-size:12px;font-weight:800;color:var(--red);">關閉 ✕</button>
+      </div>
+      <h3 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:6px;">
+        預約 Merrill 理專一對一諮詢
+      </h3>
+      <p class="text-xs" style="margin-bottom:10px;">
+        由 Merrill Edge 理財中心團隊提供退休缺口、外部資產整合（優先引導 401(k) 轉存／外部券商／外部銀行）與負債還款配置建議。
+      </p>
+      <div style="margin-bottom:12px;">
+        <label class="slider-label" style="display:block;margin-bottom:5px;">選擇諮詢時段與方式</label>
+        <select id="advisor-slot" class="form-select">
+          <option value="週四 14:00（線上視訊諮詢）">週四 14:00（線上視訊諮詢）</option>
+          <option value="週五 10:30（分行面對面諮詢）">週五 10:30（分行面對面諮詢）</option>
+          <option value="下週一 16:00（電話快速健檢）">下週一 16:00（電話快速健檢）</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-navy" onclick="confirmAdvisorBooking()">
+        確認預約諮詢並完成任務 ✓
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Main Mobile Banking App Stage & Phone Frame
+       ======================================================================== -->
+  <div class="stage">
+    <div class="phone-frame">
+      <!-- iOS Top Slide-In Push Notification Toast -->
+      <div id="ios-push" class="ios-push" onclick="hideIosPush()">
+        <div class="row-between" style="margin-bottom:3px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="badge badge-red" style="padding:1px 6px;font-size:9.5px;">BofA Life</span>
+            <strong style="font-size:11px;color:var(--navy);">Erica 個人化推播通知</strong>
+          </div>
+          <span style="font-size:10px;color:var(--muted);">現在</span>
+        </div>
+        <div id="ios-push-title" style="font-size:12px;font-weight:800;color:var(--text);margin-bottom:2px;"></div>
+        <div id="ios-push-body" class="text-xs" style="color:#334155;"></div>
+      </div>
+
+      <!-- Reference-Matched Deep BofA Navy Header -->
+      <header class="top-header">
+        <!-- iOS Status Bar with 9:41 & Dynamic Island -->
+        <div class="ios-statusbar" aria-hidden="true">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island">
+            <span class="di-camera"></span>
+          </div>
+          <div class="ios-status-icons">
+            <!-- Cellular Signal Bars -->
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
+              <rect x="0" y="7" width="2.8" height="4" rx="0.8"/>
+              <rect x="4.2" y="5" width="2.8" height="6" rx="0.8"/>
+              <rect x="8.4" y="2.5" width="2.8" height="8.5" rx="0.8"/>
+              <rect x="12.6" y="0" width="2.8" height="11" rx="0.8"/>
+            </svg>
+            <!-- Battery Icon -->
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none">
+              <rect x="0.7" y="0.7" width="18.2" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="2.4" y="2.4" width="14.8" height="6.2" rx="1.2" fill="currentColor"/>
+              <path d="M20.3 3.6V7.4C21.1 7.1 21.5 6.4 21.5 5.5C21.5 4.6 21.1 3.9 20.3 3.6Z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Main Logo & Controls Row -->
+        <div class="header-main-row">
+          <div class="brand-wordmark-wrap">
+            <span class="brand-wordmark">BANK OF AMERICA</span>
+            <span class="brand-life-badge">Life</span>
+          </div>
+
+          <div class="header-right-actions">
+            <button type="button" id="age-pill-btn" class="age-pill-trigger" onclick="toggleAgePopover(event)" aria-label="選擇模擬年齡與條件">
+              <span id="header-age-label">28歲</span>
+              <span style="font-size:10px;opacity:0.9;">▾</span>
+            </button>
+
+            <button type="button" class="bell-circle-btn" onclick="openWelcomeModal()" title="開啟客製化推播通知設定" aria-label="通知設定">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FBBF24">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+            </button>
+
+            <!-- Age & Randomizer Popover Menu -->
+            <div id="age-popover" class="age-popover hidden" onclick="event.stopPropagation()">
+              <div class="row-between" style="margin-bottom:6px;">
+                <strong style="font-size:12px;color:var(--navy);">模擬年齡與現況條件</strong>
+                <button type="button" onclick="closeAgePopover()" style="font-size:11px;font-weight:800;color:var(--muted);">✕</button>
+              </div>
+
+              <div class="age-step-row">
+                <button type="button" class="pop-step-btn" onclick="stepAge(-1)">−</button>
+                <div>
+                  <input id="header-age-input" type="number" min="18" max="75" class="pop-age-input" value="28" onchange="setAgeFromInput(this.value)" />
+                  <span style="font-size:12px;font-weight:700;color:var(--muted);">歲</span>
+                </div>
+                <button type="button" class="pop-step-btn" onclick="stepAge(1)">+</button>
+              </div>
+
+              <div class="chip-group" style="margin-bottom:8px;justify-content:space-between;">
+                <button type="button" class="chip" style="flex:1;text-align:center;" onclick="setAgeFromInput(22)">22歲</button>
+                <button type="button" class="chip" style="flex:1;text-align:center;" onclick="setAgeFromInput(28)">28歲</button>
+                <button type="button" class="chip" style="flex:1;text-align:center;" onclick="setAgeFromInput(58)">58歲</button>
+              </div>
+
+              <button type="button" class="btn btn-red" style="padding:8px 10px;font-size:11.5px;margin-bottom:6px;" onclick="randomizeCurrentAge(true)">
+                🎲 隨機重抽現況條件
+              </button>
+
+              <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:11.5px;" onclick="closeAgePopover();openInfoModal();">
+                💡 策略與效益公式說明
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Greeting Subtitle -->
+        <div class="header-greeting">早安，歡迎使用 Mobile Banking</div>
+      </header>
+
+      <!-- Scrollable Tab Content -->
+      <main id="app-scroll" class="app-scroll"></main>
+
+      <!-- Constant Non-Intrusive Collapsible Erica Recommendation Bar -->
+      <section id="erica-bar" class="erica-bar" aria-label="Erica 智慧推薦"></section>
+
+      <!-- Bottom Toast Feedback -->
+      <div id="toast" class="toast" role="status" aria-live="polite">
+        <span style="color:#34D399;">✓</span>
+        <span id="toast-msg">已完成操作</span>
+      </div>
+
+      <!-- Single-Layer Fixed 5-Tab Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="主導覽列">
+        <button type="button" id="tab-accounts" class="nav-btn active" onclick="switchTab('accounts')">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>帳戶</span>
+        </button>
+        <button type="button" id="tab-credit" class="nav-btn" onclick="switchTab('credit')">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h4"/></svg>
+          <span>信用卡</span>
+        </button>
+        <button type="button" id="tab-tasks" class="nav-btn" onclick="switchTab('tasks')">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span>任務</span>
+        </button>
+        <button type="button" id="tab-rewards" class="nav-btn" onclick="switchTab('rewards')">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m3-7.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+          <span>權益</span>
+        </button>
+        <button type="button" id="tab-planning" class="nav-btn" onclick="switchTab('planning')">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span>規劃</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Official BofA Rewards 4-Tier Reference & External URLs
+    // =========================================================================
+    const OFFICIAL_LINKS = {
+      rewards: 'https://promotions.bankofamerica.com/preferredrewards/en',
+      cards: 'https://www.bankofamerica.com/credit-cards/',
+      merrill: 'https://www.merrilledge.com/guided-investing',
+      lifePlan: 'https://www.bankofamerica.com/life-plan/',
+      safeBalance: 'https://www.bankofamerica.com/deposits/checking/advantage-banking/'
+    };
+
+    const TIERS = [
+      {
+        id: 'member',
+        name: 'Member',
+        min: 0,
+        rangeText: '未滿 $30,000',
+        bonus: 0.10,
+        bonusText: '+10%',
+        fee: 0.0045,
+        feeText: '0.45%',
+        perks: [
+          '信用卡基礎回饋加成 +10%',
+          '合作品牌現金回饋優惠（BankAmeriDeals）',
+          '免費使用 Life Plan 財務規劃與 Erica 洞察',
+          'Merrill Guided Investing 標準年管理費 0.45%'
+        ]
+      },
+      {
+        id: 'plus',
+        name: 'Preferred Plus',
+        min: 30000,
+        rangeText: '$30,000 – 未滿 $100,000',
+        bonus: 0.25,
+        bonusText: '+25%',
+        fee: 0.0035,
+        feeText: '0.35%',
+        perks: [
+          '支票及儲蓄帳戶免月費',
+          '房貸 / HELOC / 車貸利率專屬減碼優惠',
+          '信用卡回饋加成提升至 +25%',
+          'Merrill Guided Investing 年管理費降至 0.35%'
+        ]
+      },
+      {
+        id: 'honors',
+        name: 'Preferred Honors',
+        min: 100000,
+        rangeText: '$100,000 – 未滿 $1,000,000',
+        bonus: 0.50,
+        bonusText: '+50%',
+        fee: 0.0030,
+        feeText: '0.30%',
+        perks: [
+          '精選訂閱服務折抵（每月最高 $15）',
+          '生活風格與旅遊消費回饋加碼至 +50%',
+          '房貸 / HELOC 進階利率優惠與免匯款手續費',
+          'Merrill Guided Investing 年管理費降至 0.30%'
+        ]
+      },
+      {
+        id: 'premier',
+        name: 'Premier',
+        min: 1000000,
+        rangeText: '$1,000,000 以上',
+        bonus: 0.75,
+        bonusText: '+75%',
+        fee: 0.0030,
+        feeText: '0.30%',
+        perks: [
+          '每月精選訂閱服務折抵與頂級生活風格福利',
+          '最高 +75% 信用卡回饋加成與專屬禮賓服務',
+          'Merrill Wealth Management 專屬理專服務',
+          'Merrill Guided Investing 年管理費 0.30%'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // Realistic Age-Appropriate Randomizer & State Management
+    // =========================================================================
+    function randInt(min, max, step = 1) {
+      const count = Math.floor((max - min) / step) + 1;
+      return min + Math.floor(Math.random() * count) * step;
+    }
+
+    function pickWeightedRange(buckets) {
+      const r = Math.random();
+      let acc = 0;
+      for (const b of buckets) {
+        acc += b.w;
+        if (r <= acc) return randInt(b.min, b.max, b.step);
+      }
+      const last = buckets[buckets.length - 1];
+      return randInt(last.min, last.max, last.step);
+    }
+
+    function buildTasksForAge(age) {
+      if (age < 35) {
+        return [
+          { id: 'dd', title: '開通薪轉（單月合格薪轉達 $1,000 以上）', type: 'funding', done: Math.random() > 0.45 },
+          { id: 'autosave', title: '設定自動儲蓄或緊急預備金', type: 'funding', done: Math.random() > 0.45 },
+          { id: 'c2i', title: '開通 Merrill 並設定回饋轉投資', type: 'funding', done: false },
+          { id: 'applepay', title: '綁定 Apple Pay 並完成交易', type: 'behavior', done: Math.random() > 0.4 },
+          { id: 'lifeplan', title: '於 Life Plan 設定一項財務目標', type: 'behavior', done: Math.random() > 0.45 }
+        ];
+      }
+      return [
+        { id: 'ext', title: '將外部資產轉入 Merrill', type: 'funding', done: false },
+        { id: 'health', title: '完成財務健檢與風險評估', type: 'behavior', done: Math.random() > 0.35 },
+        { id: 'debt', title: '完成負債健檢（先還款 vs 先投資）', type: 'behavior', done: Math.random() > 0.45 },
+        { id: 'retire', title: '設定退休或子女教育目標', type: 'behavior', done: Math.random() > 0.35 },
+        { id: 'advisor', title: '預約理專諮詢', type: 'behavior', done: false },
+        { id: 'family', title: '加入 Family Circle 家庭群組', type: 'behavior', done: false }
+      ];
+    }
+
+    function generateConditionsForAge(age) {
+      const clampedAge = Math.max(18, Math.min(75, parseInt(age, 10) || 28));
+
+      // Independent wide-spectrum randomizers so deposits & assets vary freely across ALL ages
+      const bofaDeposits = pickWeightedRange([
+        { w: 0.32, min: 800, max: 14500, step: 100 },
+        { w: 0.38, min: 15000, max: 58000, step: 500 },
+        { w: 0.30, min: 60000, max: 160000, step: 1000 }
+      ]);
+
+      const merrill = Math.random() < 0.38
+        ? 0
+        : pickWeightedRange([
+            { w: 0.40, min: 1000, max: 28000, step: 500 },
+            { w: 0.38, min: 30000, max: 120000, step: 1000 },
+            { w: 0.22, min: 125000, max: 280000, step: 2500 }
+          ]);
+
+      const externalAssets = Math.random() < 0.22
+        ? 0
+        : pickWeightedRange([
+            { w: 0.45, min: 2000, max: 35000, step: 1000 },
+            { w: 0.35, min: 36000, max: 110000, step: 2000 },
+            { w: 0.20, min: 115000, max: 220000, step: 5000 }
+          ]);
+
+      const annualIncome = randInt(22000, 210000, 2000);
+      const totalDebt = Math.random() < 0.15 ? 0 : randInt(4000, 240000, 2000);
+      const monthlyExpense = randInt(1200, 6500, 100);
+      const monthlySpend = randInt(350, 5200, 50);
+      const pendingCashback = +(randInt(15, 94, 1) + Math.random()).toFixed(2);
+      const pool = randInt(120, 940, 20);
+      const debtApr = +(randInt(35, 85, 5) / 10).toFixed(1);
+      const guidedActive = merrill >= 1000 && Math.random() > 0.55;
+
+      return {
+        age: clampedAge,
+        bofaDeposits,
+        merrill,
+        externalAssets,
+        monthlyExpense,
+        monthlySpend,
+        annualIncome,
+        pendingCashback,
+        pool: guidedActive ? 0 : pool,
+        monthlySave: randInt(50, 300, 25),
+        obStep1: false,
+        obRisk: clampedAge < 35 ? '穩健成長型' : '平衡收益型',
+        obStep3: false,
+        guidedActive,
+        feeSimAum: Math.max(1200, merrill || 1200),
+        cardMode: clampedAge < 35 ? 'youth' : 'lifestyle',
+        cat3pct: ['餐飲', '加油', '網購', '旅遊'][randInt(0, 3)],
+        monthlyTxns: randInt(2, 7),
+        ddStage1: Math.random() > 0.4,
+        ddStage2: false,
+        allocSpend: 50,
+        allocSave: 30,
+        allocInvest: 20,
+        cardType: bofaDeposits + merrill >= 100000 ? 'elite' : 'premium',
+        lifestyleScene: ['travel', 'shopping', 'leisure'][randInt(0, 2)],
+        debtAmount: totalDebt,
+        debtApr,
+        investReturn: 6.5,
+        monthlyFreeCash: Math.max(250, Math.round((annualIncome / 12 - monthlyExpense) * 0.4 / 50) * 50),
+        externalTransferred: false,
+        advisorBooked: false,
+        advisorSlot: '',
+        trialActive: false,
+        trialCount: 0,
+        familyJoined: Math.random() > 0.45,
+        familyTab: 'L1',
+        familyContrib: randInt(150, 900, 50),
+        tasks: buildTasksForAge(clampedAge)
+      };
+    }
+
+    let state = {
+      tab: 'accounts',
+      customDrawerOpen: false,
+      ericaCollapsed: false,
+      agePopoverOpen: false,
+      data: generateConditionsForAge(28)
+    };
+
+    let toastTimer = null;
+    let iosPushTimer = null;
+
+    // =========================================================================
+    // Core Data, Formatting & Tier Calculation Helpers
+    // =========================================================================
+    function d() {
+      return state.data;
+    }
+
+    function fmt(n, decimals = 0) {
+      const num = Number(n) || 0;
+      return '$' + num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function getTierInfo(data) {
+      const total = (Number(data.bofaDeposits) || 0) + (Number(data.merrill) || 0);
+      let officialIdx = 0;
+      for (let i = TIERS.length - 1; i >= 0; i--) {
+        if (total >= TIERS[i].min) {
+          officialIdx = i;
+          break;
+        }
+      }
+      const officialTier = TIERS[officialIdx];
+      const nextTier = officialIdx < TIERS.length - 1 ? TIERS[officialIdx + 1] : null;
+      const gap = nextTier ? Math.max(0, nextTier.min - total) : 0;
+      const pct = nextTier
+        ? Math.min(100, Math.max(0, Math.round(((total - officialTier.min) / (nextTier.min - officialTier.min)) * 100)))
+        : 100;
+
+      const effectiveCardIdx = data.trialActive ? Math.min(TIERS.length - 1, officialIdx + 1) : officialIdx;
+      const effectiveCardTier = TIERS[effectiveCardIdx];
+
+      return { total, officialIdx, officialTier, nextTier, gap, pct, effectiveCardIdx, effectiveCardTier };
+    }
+
+    function getInvestableBreakdown(data) {
+      const sixMoLiving = (Number(data.monthlyExpense) || 0) * 6;
+      const excessDeposits = Math.max(0, (Number(data.bofaDeposits) || 0) - sixMoLiving);
+      const investableTotal = excessDeposits + (Number(data.merrill) || 0) + (Number(data.externalAssets) || 0);
+      return { sixMoLiving, excessDeposits, investableTotal };
+    }
+
+    function getTaskStats(data) {
+      const doneList = data.tasks.filter(t => t.done);
+      const totalDone = doneList.length;
+      const fundingDone = doneList.filter(t => t.type === 'funding').length;
+      const canUnlock = !data.trialActive && data.trialCount < 3 && totalDone >= 3 && fundingDone >= 1;
+      return { totalDone, fundingDone, canUnlock };
+    }
+
+    function formatRandomSummary(data) {
+      return `存款 ${fmt(data.bofaDeposits)}｜Merrill ${fmt(data.merrill)}｜外部 ${fmt(data.externalAssets)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function buildCustomPushMessage(data) {
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+      if (data.age <= 24) {
+        return {
+          title: `${data.age} 歲青年專屬｜SafeBalance 免月費＋回饋轉投資`,
+          body: `目前存款 ${fmt(data.bofaDeposits)}（${tier.officialTier.name}）。開啟首次薪轉與現金回饋累積，無痛存滿 US$1,000 啟動 Merrill Guided Investing！`
+        };
+      }
+      if (data.age <= 34) {
+        return {
+          title: `${data.age} 歲職涯進階｜兩階段薪轉最高 $100＋試用升級`,
+          body: `完成 3 項任務（含 1 項資金型）即可免費試用上一等級回饋加成 1 個月，並將刷卡回饋自動滾入 Merrill 投資組合。`
+        };
+      }
+      if (inv.investableTotal >= 20000) {
+        return {
+          title: `${data.age} 歲智慧財管｜已達 $20K 門檻，可享最高 +50% 回饋`,
+          body: `您的可投資資產達 ${fmt(inv.investableTotal)}，已解鎖 Merrill 理專諮詢與生活風格卡加碼，立即檢視退休缺口與負債健檢！`
+        };
+      }
+      return {
+        title: `${data.age} 歲個人化財務洞察｜Erica 為您整合資產與負債`,
+        body: `目前合併資產 ${fmt(tier.total)}（${tier.officialTier.name}），建議先完成負債健檢並設定 Life Plan 目標以解鎖試用升級。`
+      };
+    }
+
+    function updateWelcomePreview() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const push = buildCustomPushMessage(data);
+
+      const ageNum = document.getElementById('w-age-num');
+      const ageSl = document.getElementById('w-age-sl');
+      if (ageNum) ageNum.value = data.age;
+      if (ageSl) ageSl.value = data.age;
+
+      const depEl = document.getElementById('w-dep');
+      const merEl = document.getElementById('w-mer');
+      const tierEl = document.getElementById('w-tier');
+      const extEl = document.getElementById('w-ext');
+      const incDebtEl = document.getElementById('w-inc-debt');
+      const expSpEl = document.getElementById('w-exp-sp');
+      const titleEl = document.getElementById('w-push-title');
+      const bodyEl = document.getElementById('w-push-body');
+
+      if (depEl) depEl.textContent = fmt(data.bofaDeposits);
+      if (merEl) merEl.textContent = fmt(data.merrill);
+      if (tierEl) tierEl.textContent = tier.officialTier.name;
+      if (extEl) extEl.textContent = fmt(data.externalAssets);
+      if (incDebtEl) incDebtEl.textContent = `$${Math.round(data.annualIncome / 1000)}K / $${Math.round(data.debtAmount / 1000)}K`;
+      if (expSpEl) expSpEl.textContent = `$${(data.monthlyExpense / 1000).toFixed(1)}K / $${(data.monthlySpend / 1000).toFixed(1)}K`;
+      if (titleEl) titleEl.textContent = push.title;
+      if (bodyEl) bodyEl.textContent = push.body;
+    }
+
+    function syncWelcomeAge(rawVal, source) {
+      const parsed = Math.max(18, Math.min(75, parseInt(rawVal, 10) || 28));
+      state.data = generateConditionsForAge(parsed);
+      updateWelcomePreview();
+    }
+
+    function applyWelcomePreset(age) {
+      state.data = generateConditionsForAge(age);
+      updateWelcomePreview();
+    }
+
+    function randomizeWelcomeConditions() {
+      state.data = generateConditionsForAge(d().age);
+      updateWelcomePreview();
+    }
+
+    function openWelcomeModal() {
+      closeAgePopover();
+      updateWelcomePreview();
+      document.getElementById('welcome-modal').classList.add('open');
+    }
+
+    function hideIosPush() {
+      const pushEl = document.getElementById('ios-push');
+      if (pushEl) pushEl.classList.remove('show');
+    }
+
+    function triggerIosPush() {
+      const push = buildCustomPushMessage(d());
+      const pushEl = document.getElementById('ios-push');
+      const tEl = document.getElementById('ios-push-title');
+      const bEl = document.getElementById('ios-push-body');
+      if (!pushEl || !tEl || !bEl) return;
+      tEl.textContent = push.title;
+      bEl.textContent = push.body;
+      pushEl.classList.add('show');
+      if (iosPushTimer) clearTimeout(iosPushTimer);
+      iosPushTimer = setTimeout(hideIosPush, 4500);
+    }
+
+    function enterBofALife() {
+      closeModal('welcome-modal');
+      render();
+      triggerIosPush();
+    }
+
+    // =========================================================================
+    // Header Controls & Age Popover
+    // =========================================================================
+    function toggleAgePopover(e) {
+      if (e) e.stopPropagation();
+      state.agePopoverOpen = !state.agePopoverOpen;
+      const pop = document.getElementById('age-popover');
+      if (pop) pop.classList.toggle('hidden', !state.agePopoverOpen);
+    }
+
+    function closeAgePopover() {
+      state.agePopoverOpen = false;
+      const pop = document.getElementById('age-popover');
+      if (pop) pop.classList.add('hidden');
+    }
+
+    function stepAge(delta) {
+      const next = Math.max(18, Math.min(75, d().age + delta));
+      if (next === d().age) return;
+      state.data = generateConditionsForAge(next);
+      render();
+      showToast(`${next} 歲｜${formatRandomSummary(d())}`);
+    }
+
+    function setAgeFromInput(val) {
+      const parsed = Math.max(18, Math.min(75, parseInt(val, 10) || 28));
+      state.data = generateConditionsForAge(parsed);
+      render();
+      showToast(`${parsed} 歲｜${formatRandomSummary(d())}`);
+    }
+
+    function randomizeCurrentAge(notify) {
+      const curAge = d().age;
+      state.data = generateConditionsForAge(curAge);
+      render();
+      if (notify) showToast(`🎲 ${curAge} 歲｜${formatRandomSummary(d())}`);
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      render();
+    }
+
+    function toggleCustomDrawer() {
+      state.customDrawerOpen = !state.customDrawerOpen;
+      const body = document.getElementById('custom-drawer-body');
+      const arrow = document.getElementById('custom-drawer-arrow');
+      if (body && arrow) {
+        body.classList.toggle('hidden', !state.customDrawerOpen);
+        arrow.textContent = state.customDrawerOpen ? '收合 ▲' : '展開 ▼';
+      }
+    }
+
+    function toggleEricaCollapse() {
+      state.ericaCollapsed = !state.ericaCollapsed;
+      renderEricaBar();
+    }
+
+    // =========================================================================
+    // ZERO-LAG 60FPS DIRECT DOM UPDATERS (Never re-renders full page on drag!)
+    // =========================================================================
+    function syncCustomAmounts(field, rawVal, source) {
+      const data = d();
+      const val = Math.max(0, parseInt(rawVal, 10) || 0);
+      data[field] = val;
+
+      const sliderEl = document.getElementById(`sl-${field}`);
+      const numEl = document.getElementById(`num-${field}`);
+      if (source === 'slider' && numEl) numEl.value = val;
+      if (source === 'number' && sliderEl) sliderEl.value = Math.min(parseInt(sliderEl.max, 10), val);
+
+      const tier = getTierInfo(data);
+      const totalEl = document.getElementById('acct-total-bal');
+      const tierBadgeEl = document.getElementById('acct-tier-badge');
+      const progBarEl = document.getElementById('acct-tier-bar');
+      const gapTextEl = document.getElementById('acct-tier-gap');
+      const pctTextEl = document.getElementById('acct-tier-pct');
+      const depRowEl = document.getElementById('acct-row-dep');
+      const merRowEl = document.getElementById('acct-row-mer');
+      const merSubEl = document.getElementById('acct-row-mer-sub');
+
+      if (totalEl) totalEl.textContent = fmt(tier.total);
+      if (tierBadgeEl) tierBadgeEl.textContent = tier.officialTier.name;
+      if (progBarEl) progBarEl.style.width = tier.pct + '%';
+      if (gapTextEl) {
+        gapTextEl.textContent = tier.nextTier
+          ? `距離 ${tier.nextTier.name} (${fmt(tier.nextTier.min)}) 還差 ${fmt(tier.gap)}`
+          : '🎉 已達最高等級 Premier';
+      }
+      if (pctTextEl) pctTextEl.textContent = tier.pct + '%';
+      if (depRowEl) depRowEl.textContent = fmt(data.bofaDeposits);
+      if (merRowEl) merRowEl.textContent = fmt(data.merrill);
+      if (merSubEl) {
+        merSubEl.textContent = data.merrill > 0
+          ? `適用年管理費 ${tier.officialTier.feeText}`
+          : '尚未開通（累積滿 $1,000 解鎖）';
+      }
+
+      // Update 35+ Investable Assets breakdown if present
+      const invTotalEl = document.getElementById('inv-total-val');
+      if (invTotalEl) {
+        const inv = getInvestableBreakdown(data);
+        invTotalEl.textContent = fmt(inv.investableTotal);
+        const invDescEl = document.getElementById('inv-desc-val');
+        const invBadgeEl = document.getElementById('inv-20k-badge');
+        const invGap250El = document.getElementById('inv-250k-gap');
+        if (invDescEl) {
+          invDescEl.innerHTML = `超出 6 個月生活費 (${fmt(inv.sixMoLiving)}，月支出 ${fmt(data.monthlyExpense)}) 之閒置存款 <strong>${fmt(inv.excessDeposits)}</strong> ＋ Merrill <strong>${fmt(data.merrill)}</strong> ＋ 外部資產 <strong>${fmt(data.externalAssets)}</strong>`;
+        }
+        if (invBadgeEl) {
+          const ok = inv.investableTotal >= 20000;
+          invBadgeEl.className = `badge ${ok ? 'badge-green' : 'badge-gray'}`;
+          invBadgeEl.textContent = ok ? '已達 $20K 門檻 ✓' : '未達 $20K';
+        }
+        if (invGap250El) invGap250El.textContent = fmt(Math.max(0, 250000 - inv.investableTotal));
+      }
+    }
+
+    function syncSalaryAlloc(type, rawVal) {
+      const data = d();
+      const val = parseInt(rawVal, 10) || 0;
+      if (type === 'spend') {
+        data.allocSpend = val;
+        const rem = 100 - val;
+        data.allocSave = Math.round(rem * 0.6);
+        data.allocInvest = rem - data.allocSave;
+        const saveSl = document.getElementById('sl-alloc-save');
+        if (saveSl) { saveSl.max = rem; saveSl.value = data.allocSave; }
+      } else {
+        data.allocSave = Math.min(val, 100 - data.allocSpend);
+        data.allocInvest = 100 - data.allocSpend - data.allocSave;
+      }
+      const sumEl = document.getElementById('alloc-summary');
+      const spEl = document.getElementById('alloc-spend-lbl');
+      const svEl = document.getElementById('alloc-save-lbl');
+      if (sumEl) sumEl.textContent = `消費 ${data.allocSpend}% / 儲蓄 ${data.allocSave}% / 投資 ${data.allocInvest}%`;
+      if (spEl) spEl.textContent = `${data.allocSpend}%`;
+      if (svEl) svEl.textContent = `${data.allocSave}%（剩餘 ${data.allocInvest}% 投資）`;
+    }
+
+    function syncMonthlySpendCalc(rawVal, source) {
+      const data = d();
+      const val = Math.max(0, parseInt(rawVal, 10) || 0);
+      data.monthlySpend = val;
+
+      const sl = document.getElementById('sl-cc-spend');
+      const num = document.getElementById('num-cc-spend');
+      if (source === 'slider' && num) num.value = val;
+      if (source === 'number' && sl) sl.value = Math.min(parseInt(sl.max, 10), val);
+
+      const tier = getTierInfo(data);
+      const bonus = tier.effectiveCardTier.bonus;
+      const baseRate = data.cardMode === 'youth' ? 0.03 : 0.02;
+      const baseEarned = val * baseRate;
+      const bonusEarned = baseEarned * bonus;
+      const totalEarned = baseEarned + bonusEarned;
+
+      const baseEl = document.getElementById('cc-calc-base');
+      const bonusEl = document.getElementById('cc-calc-bonus');
+      const totalEl = document.getElementById('cc-calc-total');
+      if (baseEl) baseEl.textContent = fmt(baseEarned, 2);
+      if (bonusEl) bonusEl.textContent = `+${fmt(bonusEarned, 2)}`;
+      if (totalEl) totalEl.textContent = `${fmt(totalEarned, 2)} / 月`;
+    }
+
+    function syncMonthlySaveC2I(rawVal, source) {
+      const data = d();
+      const val = Math.max(0, parseInt(rawVal, 10) || 0);
+      data.monthlySave = val;
+
+      const sl = document.getElementById('sl-c2i-save');
+      const num = document.getElementById('num-c2i-save');
+      if (source === 'slider' && num) num.value = val;
+      if (source === 'number' && sl) sl.value = Math.min(parseInt(sl.max, 10), val);
+
+      const gap = Math.max(0, 1000 - data.pool);
+      const estEl = document.getElementById('c2i-est-months');
+      if (estEl) {
+        estEl.textContent = val > 0 ? `預估約 ${Math.ceil(gap / val)} 個月達標` : '僅靠信用卡回饋累積';
+      }
+    }
+
+    function syncFeeSimAum(rawVal, source) {
+      const data = d();
+      const val = Math.max(0, parseInt(rawVal, 10) || 0);
+      data.feeSimAum = val;
+
+      const sl = document.getElementById('sl-fee-aum');
+      const num = document.getElementById('num-fee-aum');
+      if (source === 'slider' && num) num.value = val;
+      if (source === 'number' && sl) sl.value = Math.min(parseInt(sl.max, 10), val);
+
+      const tier = getTierInfo(data);
+      const monthlyFee = val * tier.officialTier.fee / 12;
+      const annualSave = val * Math.max(0, 0.0045 - tier.officialTier.fee);
+      const formulaEl = document.getElementById('fee-sim-formula');
+      const saveEl = document.getElementById('fee-sim-save');
+      if (formulaEl) {
+        formulaEl.textContent = `${fmt(val)} × ${tier.officialTier.feeText} ÷ 12 ＝ ${fmt(monthlyFee, 2)} / 月`;
+      }
+      if (saveEl) {
+        saveEl.textContent = annualSave > 0
+          ? `相較 0.45% 基準費率，每年省下約 ${fmt(annualSave, 2)}`
+          : '升級至 Preferred Plus 以上即可享 0.35% / 0.30% 年費率折減';
+      }
+    }
+
+    function syncDebtSim(field, rawVal, source) {
+      const data = d();
+      const val = field === 'debtAmount' || field === 'monthlyFreeCash'
+        ? Math.max(0, parseInt(rawVal, 10) || 0)
+        : Math.max(0, parseFloat(rawVal) || 0);
+      data[field] = val;
+
+      const sl = document.getElementById(`sl-${field}`);
+      const num = document.getElementById(`num-${field}`);
+      if (source === 'slider' && num) num.value = val;
+      if (source === 'number' && sl) sl.value = Math.min(parseFloat(sl.max), val);
+
+      const dti = data.annualIncome > 0 ? (data.debtAmount / data.annualIncome) : 0;
+      const dtiBadge = document.getElementById('dti-badge');
+      if (dtiBadge) {
+        dtiBadge.className = `badge ${dti > 1 ? 'badge-red' : 'badge-green'}`;
+        dtiBadge.textContent = `DTI ${dti.toFixed(2)} ${dti > 1 ? '(偏高 > 1.0)' : '(健康)'}`;
+      }
+
+      const payBenefit = Math.round(data.monthlyFreeCash * 12 * (data.debtApr / 100));
+      const invBenefit = Math.round(data.monthlyFreeCash * 12 * (data.investReturn / 100));
+      const maxVal = Math.max(payBenefit, invBenefit, 1);
+
+      const payBar = document.getElementById('debt-bar-pay');
+      const invBar = document.getElementById('debt-bar-inv');
+      const payLbl = document.getElementById('debt-lbl-pay');
+      const invLbl = document.getElementById('debt-lbl-inv');
+      const recBox = document.getElementById('debt-rec-box');
+
+      if (payBar) payBar.style.width = Math.round((payBenefit / maxVal) * 100) + '%';
+      if (invBar) invBar.style.width = Math.round((invBenefit / maxVal) * 100) + '%';
+      if (payLbl) payLbl.textContent = `年省利息約 ${fmt(payBenefit)}`;
+      if (invLbl) invLbl.textContent = `年預期報酬約 ${fmt(invBenefit)}`;
+      if (recBox) {
+        const payBetter = data.debtApr >= data.investReturn;
+        recBox.className = payBetter ? 'callout-amber' : 'callout-green';
+        recBox.innerHTML = payBetter
+          ? `<strong>試算建議（優先提前還款）：</strong>貸款利率 (${data.debtApr.toFixed(1)}%) ≥ 預期報酬 (${data.investReturn.toFixed(1)}%)，建議先還款並善用 BofA Rewards 房貸／HELOC 利率優惠。`
+          : `<strong>試算建議（優先長期投資）：</strong>預期報酬 (${data.investReturn.toFixed(1)}%) 高於貸款利率 (${data.debtApr.toFixed(1)}%)，建議維持正常還款並將每月 ${fmt(data.monthlyFreeCash)} 投入投資組合。`;
+      }
+      markTaskDone('debt');
+    }
+
+    function syncFamilyContrib(rawVal, source) {
+      const data = d();
+      const val = Math.max(50, parseInt(rawVal, 10) || 50);
+      data.familyContrib = val;
+
+      const sl = document.getElementById('sl-fam-contrib');
+      const num = document.getElementById('num-fam-contrib');
+      if (source === 'slider' && num) num.value = val;
+      if (source === 'number' && sl) sl.value = Math.min(parseInt(sl.max, 10), val);
+
+      const monthsLeft = Math.ceil((20000 - 12400) / val);
+      const monthsEl = document.getElementById('fam-months-lbl');
+      if (monthsEl) monthsEl.textContent = `預估約 ${monthsLeft} 個月達成目標（若落後將自動建議調整提撥額）`;
+    }
+
+    // =========================================================================
+    // Deliberate State-Transition Actions
+    // =========================================================================
+    function markTaskDone(id) {
+      const t = d().tasks.find(x => x.id === id);
+      if (t) t.done = true;
+    }
+
+    function toggleTaskById(id) {
+      const t = d().tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        render();
+        showToast(t.done ? `已完成任務：${t.title}` : `已取消勾選：${t.title}`);
+      }
+    }
+
+    function activateTrialUpgrade() {
+      const data = d();
+      if (!getTaskStats(data).canUnlock) return;
+      data.trialActive = true;
+      data.trialCount += 1;
+      render();
+      showToast('🎉 已解鎖 1 個月上一等級試用！（僅享信用卡回饋加成）');
+    }
+
+    function simDirectDepositStage2() {
+      const data = d();
+      if (data.ddStage2) return;
+      data.ddStage1 = true;
+      data.ddStage2 = true;
+      data.bofaDeposits += 80;
+      markTaskDone('dd');
+      render();
+      showToast('🎉 完成連續 3 個月薪轉＋10 筆消費！已入帳 $80 獎勵金');
+    }
+
+    function setCardMode(mode) {
+      d().cardMode = mode;
+      render();
+    }
+
+    function select3PctCategory(cat) {
+      d().cat3pct = cat;
+      render();
+      showToast(`本月 3% 自選類別已切換為「${cat}」`);
+    }
+
+    function simMonthlyTxn() {
+      const data = d();
+      if (data.monthlyTxns < 8) {
+        data.monthlyTxns += 1;
+        data.pendingCashback = +(data.pendingCashback + 3.25).toFixed(2);
+        if (data.monthlyTxns === 8) {
+          markTaskDone('applepay');
+          showToast('🎉 已完成 8/8 筆刷卡任務！同步計入行為型任務');
+        } else {
+          showToast(`已模擬 1 筆消費（${data.monthlyTxns}/8 筆）`);
+        }
+        render();
+      }
+    }
+
+    function transferPendingToPool(jumpToPlan) {
+      const data = d();
+      if (data.pendingCashback <= 0) return;
+      const amt = data.pendingCashback;
+      if (data.guidedActive) {
+        data.merrill = +(data.merrill + amt).toFixed(2);
+        data.feeSimAum = Math.round(data.merrill);
+      } else {
+        data.pool = +(data.pool + amt).toFixed(2);
+      }
+      data.pendingCashback = 0;
+      if (jumpToPlan) state.tab = 'planning';
+      render();
+      showToast(`已轉入 ${fmt(amt, 2)} 至${data.guidedActive ? 'Merrill 投資帳戶' : '投資累積現金池'}`);
+    }
+
+    function demoReach1000() {
+      d().pool = 1000;
+      render();
+      showToast('🎉 已達 US$1,000 門檻！請完成 Merrill 啟動三步驟');
+    }
+
+    function toggleOnboarding(step) {
+      if (step === 1) d().obStep1 = !d().obStep1;
+      if (step === 3) d().obStep3 = !d().obStep3;
+      render();
+    }
+
+    function setObRisk(val) { d().obRisk = val; }
+
+    function activateGuidedInvesting() {
+      const data = d();
+      if (!data.obStep1 || !data.obStep3) return;
+      data.guidedActive = true;
+      data.merrill = +(data.merrill + data.pool).toFixed(2);
+      data.feeSimAum = Math.round(data.merrill);
+      data.pool = 0;
+      markTaskDone('c2i');
+      render();
+      showToast('✓ 已正式啟用 Merrill Guided Investing 服務！');
+    }
+
+    function simSmallDeposit50() {
+      const data = d();
+      data.merrill = +(data.merrill + 50).toFixed(2);
+      data.feeSimAum = Math.round(data.merrill);
+      render();
+      showToast('已持續小額入金 +$50 至 Merrill Guided Investing');
+    }
+
+    function setCardType(type) { d().cardType = type; render(); }
+
+    function setLifestyleScene(scene) {
+      d().lifestyleScene = scene;
+      render();
+      const map = { travel: '旅遊探索型', shopping: '品味購物型', leisure: '休閒體驗型' };
+      showToast(`已選定年度生活風格場景：${map[scene]}`);
+    }
+
+    function transferExternal20k() {
+      const data = d();
+      if (data.externalTransferred) return;
+      data.merrill += 20000;
+      data.externalAssets = Math.max(0, data.externalAssets - 20000);
+      data.externalTransferred = true;
+      markTaskDone('ext');
+      render();
+      showToast('🎉 已轉入外部資產 $20,000！會員等級與卡片回饋已同步更新');
+    }
+
+    function openAdvisorModal() { document.getElementById('advisor-modal').classList.add('open'); }
+
+    function confirmAdvisorBooking() {
+      const data = d();
+      data.advisorBooked = true;
+      data.advisorSlot = document.getElementById('advisor-slot').value;
+      markTaskDone('advisor');
+      closeModal('advisor-modal');
+      render();
+      showToast('✓ 已確認預約 Merrill 理專諮詢並完成任務');
+    }
+
+    function toggleFamilyJoin() {
+      const data = d();
+      data.familyJoined = !data.familyJoined;
+      if (data.familyJoined) markTaskDone('family');
+      render();
+      showToast(data.familyJoined ? '✓ 已加入 Family Circle 家庭群組！' : '已切換為未加入預覽狀態');
+    }
+
+    function setFamilyTab(t) { d().familyTab = t; render(); }
+
+    function openInfoModal() {
+      document.getElementById('info-modal').classList.add('open');
+      calcFormula();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function resetAllDemo() {
+      state.data = generateConditionsForAge(28);
+      state.tab = 'accounts';
+      state.customDrawerOpen = false;
+      closeModal('info-modal');
+      render();
+      showToast('已重設所有模擬狀態');
+    }
+
+    function calcFormula() {
+      const active = parseFloat(document.getElementById('c-active').value) || 0;
+      const pending = parseFloat(document.getElementById('c-pending').value) || 0;
+      const conv = (parseFloat(document.getElementById('c-conv').value) || 0) / 100;
+      const aum = parseFloat(document.getElementById('c-aum').value) || 0;
+      const fee = (parseFloat(document.getElementById('c-fee').value) || 0) / 100;
+      const months = parseFloat(document.getElementById('c-months').value) || 0;
+      const sys = parseFloat(document.getElementById('c-sys').value) || 0;
+      const discUsers = parseFloat(document.getElementById('c-disc-users').value) || 0;
+      const discDiff = (parseFloat(document.getElementById('c-disc-diff').value) || 0) / 100;
+      const discMonths = parseFloat(document.getElementById('c-disc-months').value) || 0;
+
+      const benefit = (active * aum * fee) + (pending * conv * aum * fee * (months / 12));
+      const discCost = discUsers * aum * discDiff * (discMonths / 12);
+      const totalCost = sys + discCost;
+      const net = benefit - totalCost;
+      const roi = totalCost > 0 ? (net / totalCost) * 100 : 0;
+
+      document.getElementById('out-ben').textContent = fmt(Math.round(benefit));
+      document.getElementById('out-cost').textContent = fmt(Math.round(totalCost));
+      document.getElementById('out-net').textContent = fmt(Math.round(net));
+      document.getElementById('out-roi').textContent = roi.toFixed(1) + '%';
+    }
+
+    // =========================================================================
+    // Persistent Collapsible Erica Bar
+    // =========================================================================
+    function renderEricaBar() {
+      const bar = document.getElementById('erica-bar');
+      bar.classList.toggle('collapsed', state.ericaCollapsed);
+
+      if (state.ericaCollapsed) {
+        bar.innerHTML = `
+          <div class="erica-avatar" style="width:24px;height:24px;font-size:11px;">E</div>
+          <div class="erica-content">
+            <span class="erica-name">Erica 智慧推薦</span>
+            <span class="erica-tag" style="margin-left:4px;">只推薦・不代作決定</span>
+          </div>
+          <button type="button" class="erica-toggle" onclick="toggleEricaCollapse()">展開 ▲</button>
+        `;
+        return;
+      }
+
+      const data = d();
+      const tier = getTierInfo(data);
+      const stats = getTaskStats(data);
+      let msg = '';
+      let cta = '';
+      let action = '';
+
+      if (stats.canUnlock) {
+        msg = '您已完成 3 項任務（含資金型任務），可立即解鎖 1 個月上一等級刷卡回饋加成試用！';
+        cta = '去解鎖';
+        action = "switchTab('tasks')";
+      } else if (data.age < 35) {
+        if (data.guidedActive) {
+          msg = `Merrill 投組運作中（適用年費率 ${tier.officialTier.feeText}），可持續將刷卡回饋小額轉入累積資產。`;
+          cta = '看權益';
+          action = "switchTab('rewards')";
+        } else {
+          msg = `回饋累積池還差 ${fmt(Math.max(0, 1000 - data.pool))} 達標 US$1,000，建議開啟每月固定儲蓄加速啟動。`;
+          cta = '去規劃';
+          action = "switchTab('planning')";
+        }
+      } else {
+        const inv = getInvestableBreakdown(data);
+        if (inv.investableTotal >= 20000 && !data.externalTransferred) {
+          msg = `您的存款已超過 6 個月生活費且可投資資產達 ${fmt(inv.investableTotal)}，轉入外部資產可升級 Preferred Honors (+50%)。`;
+          cta = '去升級';
+          action = "switchTab('planning')";
+        } else {
+          msg = `目前為 ${tier.officialTier.name}（${tier.officialTier.bonusText}），建議檢視負債健檢與生活風格卡年度回饋。`;
+          cta = '看卡片';
+          action = "switchTab('credit')";
+        }
+      }
+
+      bar.innerHTML = `
+        <div class="erica-avatar">E</div>
+        <div class="erica-content">
+          <div class="erica-meta">
+            <span class="erica-name">Erica 智慧推薦</span>
+            <span class="erica-tag">只推薦・不代作決定</span>
+          </div>
+          <div class="erica-text">${msg}</div>
+        </div>
+        <button type="button" class="erica-cta" onclick="${action}">${cta}</button>
+        <button type="button" class="erica-toggle" onclick="toggleEricaCollapse()" title="收合">▼</button>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 1: 帳戶 (Accounts)
+    // =========================================================================
+    function renderAccountsTab() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+
+      let ageSection = '';
+      if (data.age <= 24) {
+        ageSection = `
+          <div class="card card-accent">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">Advantage SafeBalance Banking</span>
+              <span class="badge badge-green">未滿 25 歲免月費</span>
+            </div>
+            <p class="text-xs" style="margin-bottom:10px;">
+              專為學生與初入職場設計的低成本數位帳戶，結合首次薪轉設定與 Life Plan 緊急預備金，及早建立主要銀行關係。
+            </p>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button type="button" class="btn btn-navy" onclick="markTaskDone('dd');render();showToast('已完成首次薪轉設定引導！');">
+                首次薪轉快速設定引導 →
+              </button>
+              <a class="ext-link" href="${OFFICIAL_LINKS.safeBalance}" target="_blank" rel="noopener noreferrer">
+                點擊看更多官方優惠（SafeBalance 帳戶）↗
+              </a>
+            </div>
+          </div>
+        `;
+      } else if (data.age <= 34) {
+        ageSection = `
+          <div class="card card-accent">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">兩階段薪轉獎勵進度</span>
+              <span class="badge badge-red">最高 $100 獎勵</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+                <div class="row-between">
+                  <strong style="font-size:12px;color:var(--navy);">階段一：單月合格薪轉 $1,000+</strong>
+                  <span class="badge ${data.ddStage1 ? 'badge-green' : 'badge-gray'}">${data.ddStage1 ? '已領 $20 ✓' : '$20 獎勵'}</span>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+                <div class="row-between" style="margin-bottom:4px;">
+                  <strong style="font-size:12px;color:var(--navy);">階段二：連 3 月薪轉＋10 筆 Debit 消費</strong>
+                  <span class="badge ${data.ddStage2 ? 'badge-green' : 'badge-red-soft'}">${data.ddStage2 ? '已領 $80 ✓' : '$80 獎勵'}</span>
+                </div>
+                ${!data.ddStage2 ? `
+                  <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11px;margin-top:4px;" onclick="simDirectDepositStage2()">
+                    模擬達標並領取 $80 獎勵
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div style="border-top:1px solid #FECDD3;padding-top:10px;">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="title-sm" style="font-size:12px;">自動薪資分配（60fps 滑桿）</span>
+                <strong id="alloc-summary" style="font-size:11px;color:var(--navy);">消費 ${data.allocSpend}% / 儲蓄 ${data.allocSave}% / 投資 ${data.allocInvest}%</strong>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">日常消費比例</span>
+                  <strong id="alloc-spend-lbl" style="font-size:11.5px;color:var(--navy);">${data.allocSpend}%</strong>
+                </div>
+                <input type="range" class="range-slider" min="20" max="70" value="${data.allocSpend}" oninput="syncSalaryAlloc('spend', this.value)" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">緊急預備金儲蓄</span>
+                  <strong id="alloc-save-lbl" style="font-size:11.5px;color:var(--navy);">${data.allocSave}%（剩餘 ${data.allocInvest}% 投資）</strong>
+                </div>
+                <input id="sl-alloc-save" type="range" class="range-slider" min="10" max="${100 - data.allocSpend}" value="${data.allocSave}" oninput="syncSalaryAlloc('save', this.value)" />
+              </div>
+              <div class="text-xs" style="margin-top:6px;">
+                ✓ 支援固定帳單綁定（電信／水電／訂閱服務），提升主要銀行黏著度。
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const ok20k = inv.investableTotal >= 20000;
+        ageSection = `
+          <div class="card card-accent">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">可投資資產與理專門檻總覽</span>
+              <span id="inv-20k-badge" class="badge ${ok20k ? 'badge-green' : 'badge-gray'}">${ok20k ? '已達 $20K 門檻 ✓' : '未達 $20K'}</span>
+            </div>
+            <div id="inv-desc-val" class="text-xs" style="margin-bottom:8px;">
+              超出 6 個月生活費 (${fmt(inv.sixMoLiving)}，月支出 ${fmt(data.monthlyExpense)}) 之閒置存款 <strong>${fmt(inv.excessDeposits)}</strong> ＋ Merrill <strong>${fmt(data.merrill)}</strong> ＋ 外部資產 <strong>${fmt(data.externalAssets)}</strong>
+            </div>
+            <div class="row-between" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:8px;">
+              <span class="text-xs">合計可投資資產</span>
+              <strong id="inv-total-val" style="font-size:16px;color:var(--navy);">${fmt(inv.investableTotal)}</strong>
+            </div>
+            <div class="text-xs" style="margin-bottom:10px;">
+              • $20,000 門檻：Merrill Guided Investing 含理專版本<br/>
+              • $250,000 門檻（Wealth Management 專屬理專）：還差 <strong id="inv-250k-gap">${fmt(Math.max(0, 250000 - inv.investableTotal))}</strong>
+            </div>
+            <button type="button" class="btn btn-red" onclick="transferExternal20k()" ${data.externalTransferred ? 'disabled' : ''}>
+              ${data.externalTransferred ? '✓ 已轉入外部資產 $20,000' : '⚡ 模擬轉入外部資產 $20,000（即時觸發升級）'}
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Unified Asset & Membership Card -->
+        <div class="card card-navy">
+          <div class="row-between" style="margin-bottom:4px;">
+            <span style="font-size:11.5px;color:#DBEAFE;">BofA 存款 ＋ Merrill 三個月合併平均餘額</span>
+            <span id="acct-tier-badge" class="badge badge-red">${tier.officialTier.name}</span>
+          </div>
+          <div id="acct-total-bal" class="amount-xl" style="margin-bottom:10px;">${fmt(tier.total)}</div>
+
+          <div class="progress-track" style="background:rgba(255,255,255,0.2);margin-bottom:6px;">
+            <div id="acct-tier-bar" class="progress-fill green" style="width:${tier.pct}%"></div>
+          </div>
+          <div class="row-between" style="font-size:11px;color:#DBEAFE;margin-bottom:8px;">
+            <span id="acct-tier-gap">${tier.nextTier ? `距離 ${tier.nextTier.name} (${fmt(tier.nextTier.min)}) 還差 ${fmt(tier.gap)}` : '🎉 已達最高等級 Premier'}</span>
+            <strong id="acct-tier-pct">${tier.pct}%</strong>
+          </div>
+
+          <div class="row-between" style="font-size:11px;">
+            <span style="color:#FDE68A;font-weight:700;">目前刷卡加成：${tier.effectiveCardTier.bonusText}${data.trialActive ? ' (試用中)' : ''}</span>
+            <button type="button" onclick="switchTab('rewards')" style="color:#fff;text-decoration:underline;font-size:11px;font-weight:700;">
+              查看全等級優惠 ↗
+            </button>
+          </div>
+
+          ${data.trialActive ? `
+            <div class="trial-pill">
+              ★ 試用升級中（剩 30 天）｜享 ${tier.effectiveCardTier.name} 刷卡回饋加成 (${tier.effectiveCardTier.bonusText})，不含 $15 訂閱折抵等固定金額福利
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Expandable Custom Financial Parameters Drawer (60fps Sliders + Inputs) -->
+        <div class="card">
+          <button type="button" class="drawer-header" onclick="toggleCustomDrawer()">
+            <span class="title-sm">🎛️ 自訂模擬金額與財務條件</span>
+            <span id="custom-drawer-arrow" style="font-size:11.5px;font-weight:700;color:var(--navy);">${state.customDrawerOpen ? '收合 ▲' : '展開 ▼'}</span>
+          </button>
+
+          <div id="custom-drawer-body" class="drawer-body ${state.customDrawerOpen ? '' : 'hidden'}">
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">BofA 存款餘額</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-bofaDeposits" type="number" min="0" step="500" class="num-input" value="${data.bofaDeposits}" oninput="syncCustomAmounts('bofaDeposits', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-bofaDeposits" type="range" class="range-slider" min="0" max="200000" step="500" value="${Math.min(200000, data.bofaDeposits)}" oninput="syncCustomAmounts('bofaDeposits', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">Merrill 投資資產</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-merrill" type="number" min="0" step="500" class="num-input" value="${data.merrill}" oninput="syncCustomAmounts('merrill', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-merrill" type="range" class="range-slider" min="0" max="300000" step="500" value="${Math.min(300000, data.merrill)}" oninput="syncCustomAmounts('merrill', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">外部金融資產</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-externalAssets" type="number" min="0" step="1000" class="num-input" value="${data.externalAssets}" oninput="syncCustomAmounts('externalAssets', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-externalAssets" type="range" class="range-slider" min="0" max="250000" step="1000" value="${Math.min(250000, data.externalAssets)}" oninput="syncCustomAmounts('externalAssets', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">每月刷卡金額</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-monthlySpend" type="number" min="0" step="100" class="num-input" value="${data.monthlySpend}" oninput="syncCustomAmounts('monthlySpend', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-monthlySpend" type="range" class="range-slider" min="0" max="15000" step="100" value="${Math.min(15000, data.monthlySpend)}" oninput="syncCustomAmounts('monthlySpend', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">總負債餘額</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-debtAmount" type="number" min="0" step="5000" class="num-input" value="${data.debtAmount}" oninput="syncCustomAmounts('debtAmount', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-debtAmount" type="range" class="range-slider" min="0" max="400000" step="5000" value="${Math.min(400000, data.debtAmount)}" oninput="syncCustomAmounts('debtAmount', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">年收入（用於計算 DTI）</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-annualIncome" type="number" min="10000" step="2000" class="num-input" value="${data.annualIncome}" oninput="syncCustomAmounts('annualIncome', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-annualIncome" type="range" class="range-slider" min="15000" max="250000" step="2000" value="${Math.min(250000, data.annualIncome)}" oninput="syncCustomAmounts('annualIncome', this.value, 'slider')" />
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-header">
+                <span class="slider-label">每月必要生活支出（計算 6 個月緊急預備金）</span>
+                <div class="num-input-box">
+                  <span class="num-prefix">$</span>
+                  <input id="num-monthlyExpense" type="number" min="500" step="100" class="num-input" value="${data.monthlyExpense}" oninput="syncCustomAmounts('monthlyExpense', this.value, 'number')" />
+                </div>
+              </div>
+              <input id="sl-monthlyExpense" type="range" class="range-slider" min="800" max="10000" step="100" value="${Math.min(10000, data.monthlyExpense)}" oninput="syncCustomAmounts('monthlyExpense', this.value, 'slider')" />
+            </div>
+
+            <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="randomizeCurrentAge(true)">
+              🎲 隨機重抽所有現況條件
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Summary Rows -->
+        <div class="card">
+          <div class="title-sm" style="margin-bottom:4px;">帳戶餘額明細</div>
+          <div class="acct-row">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">BofA Checking / Savings 存款</div>
+              <div class="text-xs">三個月合併平均合格存款</div>
+            </div>
+            <strong id="acct-row-dep" style="font-size:14px;color:var(--navy);">${fmt(data.bofaDeposits)}</strong>
+          </div>
+          <div class="acct-row">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">Merrill 投資帳戶</div>
+              <div id="acct-row-mer-sub" class="text-xs">${data.merrill > 0 ? `適用年管理費 ${tier.officialTier.feeText}` : '尚未開通（累積滿 $1,000 解鎖）'}</div>
+            </div>
+            <strong id="acct-row-mer" style="font-size:14px;color:${data.merrill > 0 ? 'var(--green)' : 'var(--muted)'};">${fmt(data.merrill)}</strong>
+          </div>
+        </div>
+
+        ${ageSection}
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: 信用卡 (Customized Cash & Lifestyle Cards Switcher)
+    // =========================================================================
+    function renderCreditTab() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const effBonus = tier.effectiveCardTier.bonus;
+      const isYouthCard = data.cardMode === 'youth';
+      const baseRate = isYouthCard ? 0.03 : 0.02;
+      const baseEarned = data.monthlySpend * baseRate;
+      const bonusEarned = baseEarned * effBonus;
+      const totalEarned = baseEarned + bonusEarned;
+
+      const cardSwitcher = `
+        <div class="seg-tabs" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="seg-btn ${isYouthCard ? 'active' : ''}" onclick="setCardMode('youth')">Customized Cash (3%)</button>
+          <button type="button" class="seg-btn ${!isYouthCard ? 'active' : ''}" onclick="setCardMode('lifestyle')">生活風格卡 (Premium/Elite)</button>
+        </div>
+      `;
+
+      const liveCalcCard = `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="title-sm">即時回饋加成試算器</span>
+            <span class="badge badge-navy-soft">${tier.effectiveCardTier.name} ${tier.effectiveCardTier.bonusText}${data.trialActive ? ' (試用)' : ''}</span>
+          </div>
+          <div class="slider-control">
+            <div class="slider-header">
+              <span class="slider-label">每月刷卡金額（可滑動或輸入）</span>
+              <div class="num-input-box">
+                <span class="num-prefix">$</span>
+                <input id="num-cc-spend" type="number" min="0" step="100" class="num-input" value="${data.monthlySpend}" oninput="syncMonthlySpendCalc(this.value, 'number')" />
+              </div>
+            </div>
+            <input id="sl-cc-spend" type="range" class="range-slider" min="0" max="15000" step="100" value="${Math.min(15000, data.monthlySpend)}" oninput="syncMonthlySpendCalc(this.value, 'slider')" />
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:8px;">
+            <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:9px;padding:7px 4px;">
+              <div class="text-xs">基礎回饋 (${Math.round(baseRate * 100)}%)</div>
+              <strong id="cc-calc-base" style="font-size:13px;color:var(--navy);">${fmt(baseEarned, 2)}</strong>
+            </div>
+            <div style="background:#FFF1F3;border:1px solid #FECDD3;border-radius:9px;padding:7px 4px;">
+              <div class="text-xs">會員加成</div>
+              <strong id="cc-calc-bonus" style="font-size:13px;color:var(--red);">+${fmt(bonusEarned, 2)}</strong>
+            </div>
+            <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:9px;padding:7px 4px;">
+              <div class="text-xs">每月實得</div>
+              <strong id="cc-calc-total" style="font-size:13px;color:var(--green);">${fmt(totalEarned, 2)} / 月</strong>
+            </div>
+          </div>
+          <div class="text-xs" style="margin-top:6px;">
+            範例：消費 $100 原回饋 1.5% ($1.50) → Member +10% 實得 $1.65；Preferred Plus +25% 實得 $1.88。
+          </div>
+        </div>
+      `;
+
+      if (isYouthCard) {
+        const total3 = (3 * (1 + effBonus)).toFixed(2);
+        const txnPct = Math.round((data.monthlyTxns / 8) * 100);
+        const applePayTask = data.tasks.find(t => t.id === 'applepay');
+        const applePayBound = applePayTask ? applePayTask.done : false;
+        const catEnMap = { '餐飲': 'Dining', '加油': 'Gas', '網購': 'Online Shopping', '旅遊': 'Travel' };
+
+        return `
+          ${cardSwitcher}
+
+          <div class="cc-card cc-youth">
+            <div class="row-between">
+              <span style="font-size:11.5px;font-weight:800;letter-spacing:0.8px;">BANK OF AMERICA</span>
+              <span style="font-size:11.5px;font-weight:700;">Customized Cash Rewards</span>
+            </div>
+            <div class="cc-chip-row">
+              <div class="cc-chip"></div>
+              <span class="badge" style="background:rgba(255,255,255,0.16);color:#FDE68A;border:1px solid rgba(253,230,138,0.35);">
+                ${tier.effectiveCardTier.name} ${tier.effectiveCardTier.bonusText} → 總回饋 ${total3}%
+              </span>
+            </div>
+            <div class="cc-number">•••• •••• •••• 7734</div>
+            <div class="cc-bottom-row">
+              <span>3% 自選類別：${data.cat3pct}（${catEnMap[data.cat3pct] || 'Dining'}）</span>
+              <span style="opacity:0.9;">${applePayBound ? '已綁定 Apple Pay ✓' : '未綁定 Apple Pay'}</span>
+            </div>
+          </div>
+
+          ${liveCalcCard}
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">本月自選 3% 回饋類別</span>
+              <span class="badge badge-navy-soft">免換卡隨時切</span>
+            </div>
+            <div class="callout-navy" style="margin-bottom:8px;">
+              <strong>系統智慧推薦：</strong>您過去 3 個月「加油」花費最多，建議本月切換為「加油」以放大回饋。
+            </div>
+            <div class="chip-group">
+              ${['餐飲', '加油', '網購', '旅遊'].map(c => `
+                <button type="button" class="chip ${data.cat3pct === c ? 'selected' : ''}" onclick="select3PctCategory('${c}')">
+                  ${data.cat3pct === c ? '✓ ' : ''}${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">每月刷卡任務進度</span>
+              <span class="badge ${data.monthlyTxns >= 8 ? 'badge-green' : 'badge-red-soft'}">${data.monthlyTxns} / 8 筆</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:8px;">
+              <div class="progress-fill ${data.monthlyTxns >= 8 ? 'green' : 'red'}" style="width:${txnPct}%"></div>
+            </div>
+            <div class="row-between">
+              <span class="text-xs">${data.monthlyTxns >= 8 ? '✓ 已達標！同步計入行為型任務' : '達 8 筆即可計入 1 項行為型任務'}</span>
+              <button type="button" class="btn btn-outline" style="width:auto;padding:5px 10px;font-size:11px;" onclick="simMonthlyTxn()" ${data.monthlyTxns >= 8 ? 'disabled' : ''}>
+                + 模擬刷卡 1 筆
+              </button>
+            </div>
+          </div>
+
+          <div class="card card-accent">
+            <div class="row-between" style="margin-bottom:8px;">
+              <div>
+                <div class="text-xs">本月可轉入現金回饋</div>
+                <div style="font-size:20px;font-weight:800;color:var(--navy);">${fmt(data.pendingCashback, 2)}</div>
+              </div>
+              <span class="badge badge-red">Cashback-to-Investment</span>
+            </div>
+            <button type="button" class="btn btn-red" style="margin-bottom:8px;" onclick="transferPendingToPool(true)" ${data.pendingCashback <= 0 ? 'disabled' : ''}>
+              ${data.pendingCashback > 0 ? '將本月回饋轉入投資累積池 →' : '✓ 本月回饋已轉入'}
+            </button>
+            <a class="ext-link" href="${OFFICIAL_LINKS.cards}" target="_blank" rel="noopener noreferrer">
+              查看 BofA 信用卡官方詳情 ↗
+            </a>
+          </div>
+        `;
+      } else {
+        const isElite = data.cardType === 'elite';
+        const travelRate = (2 * (1 + effBonus)).toFixed(2);
+        const otherRate = (1.5 * (1 + effBonus)).toFixed(2);
+        const isHonors = tier.effectiveCardIdx >= 2;
+        const scenes = [
+          { id: 'travel', name: '旅遊探索型', desc: 'Airlines, Lodging, Cruise Lines｜Alaska Airlines / Royal Caribbean 航空與住宿折抵' },
+          { id: 'shopping', name: '品味購物型', desc: 'Department Stores, Leather Goods｜Amazon / BankAmeriDeals 百貨購物金加碼' },
+          { id: 'leisure', name: '休閒體驗型', desc: 'Theatrical Producers, Clubs｜Carnegie Hall / Museums on Us 藝文與運動優先禮遇' }
+        ];
+
+        return `
+          ${cardSwitcher}
+
+          <div class="seg-tabs" style="grid-template-columns:1fr 1fr;">
+            <button type="button" class="seg-btn ${!isElite ? 'active' : ''}" onclick="setCardType('premium')">Premium Rewards ($95)</button>
+            <button type="button" class="seg-btn ${isElite ? 'active' : ''}" onclick="setCardType('elite')">Premium Rewards Elite ($550)</button>
+          </div>
+
+          <div class="cc-card ${isElite ? 'cc-elite' : 'cc-premium'}">
+            <div class="row-between">
+              <span style="font-size:11.5px;font-weight:800;letter-spacing:0.8px;">BANK OF AMERICA</span>
+              <span style="font-size:11.5px;font-weight:700;">${isElite ? 'Premium Rewards Elite' : 'Premium Rewards'}</span>
+            </div>
+            <div class="cc-chip-row">
+              <div class="cc-chip"></div>
+              <span class="badge" style="background:rgba(255,255,255,0.15);color:#FDE68A;border:1px solid rgba(253,230,138,0.35);">
+                ${tier.effectiveCardTier.name} ${tier.effectiveCardTier.bonusText}${data.trialActive ? ' (試用)' : ''}
+              </span>
+            </div>
+            <div class="cc-number">•••• •••• •••• 8821</div>
+            <div class="cc-bottom-row">
+              <span>旅遊／餐飲：<strong style="color:#FDE68A;font-size:13px;">${travelRate}x</strong>（一般 ${otherRate}x）</span>
+              <span style="opacity:0.9;">年費 ${isElite ? '$550' : '$95'}</span>
+            </div>
+          </div>
+
+          ${liveCalcCard}
+
+          <div class="card card-accent">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">財管升級 × 生活回饋連動</span>
+              <span class="badge ${isHonors ? 'badge-green' : 'badge-red-soft'}">${isHonors ? '已享 3.0x ✓' : '升級可達 3.0x'}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div style="background:${!isHonors ? '#EFF6FF' : '#F8FAFC'};border:1.5px solid ${!isHonors ? 'var(--navy)' : 'var(--border)'};border-radius:10px;padding:8px;text-align:center;">
+                <div class="text-xs">Preferred Plus (+25%)</div>
+                <div style="font-size:15px;font-weight:800;color:var(--navy);">旅遊餐飲 2.5x</div>
+              </div>
+              <div style="background:${isHonors ? '#ECFDF5' : '#F8FAFC'};border:1.5px solid ${isHonors ? 'var(--green)' : 'var(--border)'};border-radius:10px;padding:8px;text-align:center;">
+                <div class="text-xs">Preferred Honors (+50%)</div>
+                <div style="font-size:15px;font-weight:800;color:var(--red);">旅遊餐飲 3.0x</div>
+              </div>
+            </div>
+            <a class="ext-link" href="${OFFICIAL_LINKS.cards}" target="_blank" rel="noopener noreferrer">
+              查看 BofA 信用卡官方詳情 ↗
+            </a>
+          </div>
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="title-sm">年度生活風格場景（年初三選一）</span>
+              <span class="badge badge-navy-soft">達標雙層加碼</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:6px;"><div class="progress-fill red" style="width:68%"></div></div>
+            <div class="text-xs" style="margin-bottom:8px;">年度場景累積消費：$3,400 / $5,000（達標解鎖專屬折抵）</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              ${scenes.map(s => `
+                <button type="button" class="task-item ${data.lifestyleScene === s.id ? 'done' : ''}" style="text-align:left;width:100%;" onclick="setLifestyleScene('${s.id}')">
+                  <div class="task-check">${data.lifestyleScene === s.id ? '✓' : ''}</div>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:800;color:var(--navy);">${s.name}</div>
+                    <div class="text-xs">${s.desc}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: 任務 (Life-Stage Missions & Trial Upgrade)
+    // =========================================================================
+    function renderTasksTab() {
+      const data = d();
+      const stats = getTaskStats(data);
+      const tier = getTierInfo(data);
+      const nextTrialTier = TIERS[Math.min(3, tier.officialIdx + 1)];
+
+      return `
+        <div class="card card-navy">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="badge badge-red">試用升級引擎</span>
+            <span style="font-size:11px;color:#FDE68A;font-weight:700;">本年度已使用 ${data.trialCount} / 3 次</span>
+          </div>
+          <div style="font-size:13.5px;font-weight:800;margin-bottom:6px;">
+            已完成 ${stats.totalDone} / 3 項任務（須含至少 1 項「資金型任務」）
+          </div>
+          <p style="font-size:11px;color:#DBEAFE;margin-bottom:10px;">
+            規則：僅升一級、試用期 1 個月、每年最多 3 次；僅享上一等級刷卡回饋加成，不含 $15 訂閱折抵等固定金額福利。
+          </p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:8px 10px;">
+              <div style="font-size:10.5px;color:#DBEAFE;">已完成任務數</div>
+              <div style="font-size:16px;font-weight:800;color:${stats.totalDone >= 3 ? '#34D399' : '#fff'};">${stats.totalDone} / 3</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:8px 10px;">
+              <div style="font-size:10.5px;color:#DBEAFE;">資金型任務（必備）</div>
+              <div style="font-size:16px;font-weight:800;color:${stats.fundingDone >= 1 ? '#34D399' : '#FDE68A'};">${stats.fundingDone} / 1</div>
+            </div>
+          </div>
+
+          ${data.trialActive ? `
+            <div class="callout-green" style="font-weight:700;">
+              ✓ 已解鎖「${tier.effectiveCardTier.name}」1 個月試用！試用期僅享信用卡回饋加成 (${tier.effectiveCardTier.bonusText})。
+            </div>
+          ` : `
+            <button type="button" class="btn btn-red" onclick="activateTrialUpgrade()" ${stats.canUnlock ? '' : 'disabled'}>
+              ${stats.canUnlock ? `立即解鎖 1 個月試用（享 ${nextTrialTier.name} ${nextTrialTier.bonusText}）` : '尚未達成解鎖條件（需 3 項含 1 項資金型）'}
+            </button>
+          `}
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="title-sm">人生階段任務清單（點擊模擬完成）</span>
+            <span class="text-xs">資金型＋行為型</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${data.tasks.map(t => `
+              <div class="task-item ${t.done ? 'done' : ''}" onclick="toggleTaskById('${t.id}')">
+                <div class="task-check">${t.done ? '✓' : ''}</div>
+                <div style="flex:1;">
+                  <div style="margin-bottom:3px;">
+                    <span class="badge ${t.type === 'funding' ? 'badge-navy-soft' : 'badge-gray'}">
+                      ${t.type === 'funding' ? '資金型' : '行為型'}
+                    </span>
+                  </div>
+                  <div style="font-size:12.5px;font-weight:700;color:${t.done ? '#065F46' : 'var(--text)'};">${t.title}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: 權益 (Full 4-Tier Perks, Official Links & Family Circle)
+    // =========================================================================
+    function renderRewardsTab() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const monthsLeft = Math.ceil((20000 - 12400) / data.familyContrib);
+
+      return `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="title-sm">BofA Rewards 全四等級完整優惠</span>
+            <span class="badge badge-navy">正式：${tier.officialTier.name}</span>
+          </div>
+
+          ${data.trialActive ? `
+            <div class="trial-pill" style="margin-top:0;margin-bottom:10px;">
+              ★ 試用升級中（剩 30 天）：享 ${tier.effectiveCardTier.name} 刷卡加成 (${tier.effectiveCardTier.bonusText})；不含 $15 訂閱折抵等固定金額福利。正式升級仍須三個月平均餘額還差 ${fmt(tier.gap)}。
+            </div>
+          ` : ''}
+
+          <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
+            ${TIERS.map((t, idx) => {
+              const isFormal = idx === tier.officialIdx;
+              const isTrialTarget = data.trialActive && idx === tier.effectiveCardIdx && !isFormal;
+              return `
+                <div class="tier-card ${isFormal ? 'formal-active' : ''} ${isTrialTarget ? 'trial-active' : ''}">
+                  <div class="row-between" style="margin-bottom:4px;">
+                    <div>
+                      <strong style="font-size:13.5px;color:var(--navy);">${t.name}</strong>
+                      <span class="text-xs" style="margin-left:5px;">(${t.rangeText})</span>
+                    </div>
+                    <div style="display:flex;gap:4px;">
+                      ${isFormal ? '<span class="badge badge-navy">目前正式等級</span>' : ''}
+                      ${isTrialTarget ? '<span class="badge badge-red">試用加成中</span>' : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;">
+                    <span class="badge badge-red-soft">刷卡回饋加成 ${t.bonusText}</span>
+                    <span class="badge badge-navy-soft">Guided Investing 年費 ${t.feeText}</span>
+                  </div>
+                  <ul class="perk-list">
+                    ${t.perks.map(pk => `<li>${pk}</li>`).join('')}
+                  </ul>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <a class="ext-link" href="${OFFICIAL_LINKS.rewards}" target="_blank" rel="noopener noreferrer">
+              點擊看更多官方優惠 ↗
+            </a>
+            <a class="ext-link" href="${OFFICIAL_LINKS.merrill}" target="_blank" rel="noopener noreferrer" style="color:var(--red);">
+              Merrill 費率說明 ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Family Circle Cross-Generational Banking -->
+        <div class="card card-accent">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="title-sm">Family Circle 跨世代家庭金融</span>
+            <button type="button" class="badge ${data.familyJoined ? 'badge-green' : 'badge-navy'}" onclick="toggleFamilyJoin()">
+              ${data.familyJoined ? '已加入 ✓（點擊切換）' : '+ 免費加入 / 邀請直系親屬'}
+            </button>
+          </div>
+          <div class="text-xs" style="margin-bottom:8px;">無額外會員費・同戶直系親屬・每人限參加一個 Family Circle</div>
+
+          <div class="callout-navy" style="margin-bottom:10px;">
+            <strong>🔒 隱私保護：</strong>各成員保有獨立帳戶所有權與交易權限，不揭露個別餘額與交易明細，僅顯示家庭等級與共同目標進度。
+          </div>
+
+          <div class="seg-tabs" style="margin-bottom:10px;">
+            <button type="button" class="seg-btn ${data.familyTab === 'L1' ? 'active' : ''}" onclick="setFamilyTab('L1')">L1 權益共享</button>
+            <button type="button" class="seg-btn ${data.familyTab === 'L2' ? 'active' : ''}" onclick="setFamilyTab('L2')">L2 共同目標</button>
+            <button type="button" class="seg-btn ${data.familyTab === 'L3' ? 'active' : ''}" onclick="setFamilyTab('L3')">L3 世代接棒</button>
+          </div>
+
+          ${data.familyTab === 'L1' ? `
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <div class="row-between" style="margin-bottom:4px;">
+                <strong style="font-size:12.5px;color:var(--navy);">家庭合併等級進度（3 位成員）</strong>
+                <span class="badge badge-green">Preferred Honors</span>
+              </div>
+              <div class="progress-track" style="margin:6px 0;"><div class="progress-fill green" style="width:100%"></div></div>
+              <div class="text-xs">家庭合計合格資產達 $100,000+，成員共享 <strong>+50% 信用卡回饋加成</strong>。</div>
+            </div>
+          ` : ''}
+
+          ${data.familyTab === 'L2' ? `
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <div class="row-between" style="margin-bottom:4px;">
+                <strong style="font-size:12.5px;color:var(--navy);">🎯 子女教育金 / 旅遊基金 / 購屋頭期款</strong>
+                <span class="badge badge-red-soft">62%</span>
+              </div>
+              <div class="progress-track" style="margin:6px 0;"><div class="progress-fill red" style="width:62%"></div></div>
+              <div class="text-xs" style="margin-bottom:8px;">已累積 $12,400 / 目標 $20,000</div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">您的每月提撥金額</span>
+                  <div class="num-input-box">
+                    <span class="num-prefix">$</span>
+                    <input id="num-fam-contrib" type="number" min="50" step="50" class="num-input sm" value="${data.familyContrib}" oninput="syncFamilyContrib(this.value, 'number')" />
+                  </div>
+                </div>
+                <input id="sl-fam-contrib" type="range" class="range-slider" min="50" max="1500" step="50" value="${Math.min(1500, data.familyContrib)}" oninput="syncFamilyContrib(this.value, 'slider')" />
+              </div>
+              <div id="fam-months-lbl" class="text-xs" style="color:var(--navy);font-weight:700;">預估約 ${monthsLeft} 個月達成目標（若落後將自動建議調整提撥額）</div>
+            </div>
+          ` : ''}
+
+          ${data.familyTab === 'L3' ? `
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;">
+              <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:4px;">青年會員權益承接與年度家庭諮詢</strong>
+              <p class="text-xs">協助青年子女承接家庭會員權益、建立早期理財教育，並提供年度家庭財富管理與傳承諮詢。</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: 規劃 (Cashback-to-Investment, Debt Checkup, Life Plan & Advisor)
+    // =========================================================================
+    function renderPlanningTab() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+
+      // Section 1: Cashback-to-Investment Program
+      const isPhase2 = !data.guidedActive && data.pool >= 1000;
+      const isPhase1 = !data.guidedActive && data.pool < 1000;
+      const gap1000 = Math.max(0, 1000 - data.pool);
+      const pct1000 = data.guidedActive ? 100 : Math.min(100, Math.round((data.pool / 1000) * 100));
+      const estMonths = data.monthlySave > 0 ? Math.ceil(gap1000 / data.monthlySave) : null;
+      const monthlyFeeSim = data.feeSimAum * tier.officialTier.fee / 12;
+      const annualFeeSave = data.feeSimAum * Math.max(0, 0.0045 - tier.officialTier.fee);
+
+      const c2iSection = `
+        <div class="card card-accent">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="title-sm">Cashback-to-Investment Program</span>
+            <span class="badge ${data.guidedActive ? 'badge-green' : 'badge-red'}">${data.guidedActive ? '已啟用投資' : 'US$1,000 門檻'}</span>
+          </div>
+
+          ${isPhase1 ? `
+            <div class="row-between text-xs" style="margin-bottom:4px;">
+              <span>目前累積現金池</span>
+              <strong style="font-size:14px;color:var(--navy);">${fmt(data.pool, 2)} / $1,000</strong>
+            </div>
+            <div class="progress-track" style="margin-bottom:6px;">
+              <div class="progress-fill red" style="width:${pct1000}%"></div>
+            </div>
+            <div class="row-between text-xs" style="margin-bottom:8px;">
+              <span style="color:var(--red);font-weight:700;">距離啟動門檻還差 ${fmt(gap1000, 2)}</span>
+              <span id="c2i-est-months">${estMonths ? `預估約 ${estMonths} 個月達標` : '僅靠信用卡回饋累積'}</span>
+            </div>
+
+            <div class="callout-amber" style="margin-bottom:10px;">
+              <strong>合規提醒：</strong>未達 US$1,000 門檻前，資金保留於既有 BofA 帳戶為現金，<strong>不進行任何投資交易</strong>。
+            </div>
+
+            <button type="button" class="btn btn-navy" style="margin-bottom:10px;" onclick="transferPendingToPool(false)" ${data.pendingCashback <= 0 ? 'disabled' : ''}>
+              ${data.pendingCashback > 0 ? `自願轉入本期信用卡回饋 (+${fmt(data.pendingCashback, 2)})` : '✓ 本期回饋已轉入累積池'}
+            </button>
+
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 10px;margin-bottom:10px;">
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">每月固定儲蓄加速累積</span>
+                  <div class="num-input-box">
+                    <span class="num-prefix">$</span>
+                    <input id="num-c2i-save" type="number" min="0" step="25" class="num-input sm" value="${data.monthlySave}" oninput="syncMonthlySaveC2I(this.value, 'number')" />
+                  </div>
+                </div>
+                <input id="sl-c2i-save" type="range" class="range-slider" min="0" max="500" step="25" value="${Math.min(500, data.monthlySave)}" oninput="syncMonthlySaveC2I(this.value, 'slider')" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-red" style="margin-bottom:8px;" onclick="demoReach1000()">
+              ⚡ 一鍵模擬補足至 US$1,000
+            </button>
+          ` : ''}
+
+          ${isPhase2 ? `
+            <div class="callout-green" style="margin-bottom:10px;">
+              <strong>🎉 已達 US$1,000 門檻（${fmt(data.pool, 2)}）！</strong><br/>
+              流程：達標 → 完成風險評估與授權 → 啟用 Guided Investing → 由 Merrill 管理投資
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+              <div class="task-item ${data.obStep1 ? 'done' : ''}" onclick="toggleOnboarding(1)">
+                <div class="task-check">${data.obStep1 ? '✓' : ''}</div>
+                <div class="text-xs" style="color:var(--text);font-weight:700;">1. 了解服務與 0.45% 費率規則（依 BofA Rewards 等級折減）</div>
+              </div>
+              <div style="background:#F8FAFC;border:1.5px solid var(--border);border-radius:12px;padding:9px 10px;">
+                <div class="text-xs" style="color:var(--navy);font-weight:700;margin-bottom:5px;">2. 完成投資目標與風險承受度評估</div>
+                <select class="form-select" onchange="setObRisk(this.value)">
+                  <option value="穩健成長型" ${data.obRisk === '穩健成長型' ? 'selected' : ''}>穩健成長型 (Moderate Growth)</option>
+                  <option value="積極成長型" ${data.obRisk === '積極成長型' ? 'selected' : ''}>積極成長型 (Aggressive Growth)</option>
+                  <option value="平衡收益型" ${data.obRisk === '平衡收益型' ? 'selected' : ''}>平衡收益型 (Balanced)</option>
+                </select>
+              </div>
+              <div class="task-item ${data.obStep3 ? 'done' : ''}" onclick="toggleOnboarding(3)">
+                <div class="task-check">${data.obStep3 ? '✓' : ''}</div>
+                <div class="text-xs" style="color:var(--text);font-weight:700;">3. 同意跨帳戶資金轉移與投資管理授權</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-red" style="margin-bottom:8px;" onclick="activateGuidedInvesting()" ${(!data.obStep1 || !data.obStep3) ? 'disabled' : ''}>
+              正式啟用 Merrill Guided Investing
+            </button>
+          ` : ''}
+
+          ${data.guidedActive ? `
+            <div class="callout-green" style="margin-bottom:10px;">
+              <div class="row-between" style="margin-bottom:4px;">
+                <strong>Merrill Guided Investing 運作中</strong>
+                <span class="badge badge-navy">${data.obRisk}</span>
+              </div>
+              <div style="font-size:20px;font-weight:800;color:var(--navy);margin:4px 0;">${fmt(data.merrill, 2)}</div>
+              <div class="text-xs" style="color:#065F46;margin-bottom:8px;">開通後不再受 US$1,000 門檻限制，可依規則持續小額轉入回饋或儲蓄。</div>
+              <button type="button" class="btn btn-green" style="padding:7px 10px;font-size:11.5px;" onclick="simSmallDeposit50()">
+                + 模擬持續小額入金 (+$50)
+              </button>
+            </div>
+
+            <div style="background:#F8FAFC;border:1.5px solid #BFDBFE;border-radius:10px;padding:10px;margin-bottom:8px;">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="title-sm" style="font-size:12px;">每月管理費即時試算器</span>
+                <span class="badge badge-navy-soft">${tier.officialTier.name} (${tier.officialTier.feeText})</span>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">試算上月底帳戶資產</span>
+                  <div class="num-input-box">
+                    <span class="num-prefix">$</span>
+                    <input id="num-fee-aum" type="number" min="1000" step="500" class="num-input" value="${data.feeSimAum}" oninput="syncFeeSimAum(this.value, 'number')" />
+                  </div>
+                </div>
+                <input id="sl-fee-aum" type="range" class="range-slider" min="1000" max="100000" step="500" value="${Math.min(100000, data.feeSimAum)}" oninput="syncFeeSimAum(this.value, 'slider')" />
+              </div>
+              <div id="fee-sim-formula" style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:4px;">
+                ${fmt(data.feeSimAum)} × ${tier.officialTier.feeText} ÷ 12 ＝ ${fmt(monthlyFeeSim, 2)} / 月
+              </div>
+              <div id="fee-sim-save" class="text-xs" style="margin-top:2px;">
+                ${annualFeeSave > 0 ? `相較 0.45% 基準費率，每年省下約 ${fmt(annualFeeSave, 2)}` : '升級至 Preferred Plus 以上即可享 0.35% / 0.30% 年費率折減'}
+              </div>
+            </div>
+          ` : ''}
+
+          <a class="ext-link" href="${OFFICIAL_LINKS.merrill}" target="_blank" rel="noopener noreferrer">
+            Merrill Guided Investing 官方說明（線上新戶享 6FREE 免 6 個月管理費）↗
+          </a>
+        </div>
+      `;
+
+      // Section 2: Debt Checkup (DTI + Early Repayment vs Investing)
+      const dti = data.annualIncome > 0 ? (data.debtAmount / data.annualIncome) : 0;
+      const payBenefit = Math.round(data.monthlyFreeCash * 12 * (data.debtApr / 100));
+      const invBenefit = Math.round(data.monthlyFreeCash * 12 * (data.investReturn / 100));
+      const maxBar = Math.max(payBenefit, invBenefit, 1);
+      const payBetter = data.debtApr >= data.investReturn;
+      const unlocked20k = inv.investableTotal >= 20000;
+
+      const debtSection = `
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="title-sm">負債健檢（先提前還款 vs. 先投資）</span>
+            <span id="dti-badge" class="badge ${dti > 1 ? 'badge-red' : 'badge-green'}">DTI ${dti.toFixed(2)} ${dti > 1 ? '(偏高 > 1.0)' : '(健康)'}</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <span class="slider-label">總負債餘額</span>
+              <div class="num-input-box">
+                <span class="num-prefix">$</span>
+                <input id="num-debtAmount" type="number" min="0" step="5000" class="num-input" value="${data.debtAmount}" oninput="syncDebtSim('debtAmount', this.value, 'number')" />
+              </div>
+            </div>
+            <input id="sl-debtAmount" type="range" class="range-slider" min="0" max="400000" step="5000" value="${Math.min(400000, data.debtAmount)}" oninput="syncDebtSim('debtAmount', this.value, 'slider')" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <span class="slider-label">平均貸款年利率 (APR%)</span>
+              <div class="num-input-box">
+                <input id="num-debtApr" type="number" min="1" max="15" step="0.5" class="num-input sm" value="${data.debtApr}" oninput="syncDebtSim('debtApr', this.value, 'number')" />
+                <span class="num-suffix">%</span>
+              </div>
+            </div>
+            <input id="sl-debtApr" type="range" class="range-slider" min="2" max="10" step="0.5" value="${Math.min(10, data.debtApr)}" oninput="syncDebtSim('debtApr', this.value, 'slider')" />
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-header">
+              <span class="slider-label">預期投資年報酬 (%)</span>
+              <div class="num-input-box">
+                <input id="num-investReturn" type="number" min="1" max="15" step="0.5" class="num-input sm" value="${data.investReturn}" oninput="syncDebtSim('investReturn', this.value, 'number')" />
+                <span class="num-suffix">%</span>
+              </div>
+            </div>
+            <input id="sl-investReturn" type="range" class="range-slider" min="2" max="12" step="0.5" value="${Math.min(12, data.investReturn)}" oninput="syncDebtSim('investReturn', this.value, 'slider')" />
+          </div>
+
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px;margin:10px 0;">
+            <div class="row-between text-xs" style="margin-bottom:3px;">
+              <span>提前還款效益</span>
+              <strong id="debt-lbl-pay" style="color:var(--navy);">年省利息約 ${fmt(payBenefit)}</strong>
+            </div>
+            <div class="progress-track" style="margin-bottom:8px;">
+              <div id="debt-bar-pay" class="progress-fill" style="width:${Math.round((payBenefit / maxBar) * 100)}%"></div>
+            </div>
+            <div class="row-between text-xs" style="margin-bottom:3px;">
+              <span>投入投資效益</span>
+              <strong id="debt-lbl-inv" style="color:var(--green);">年預期報酬約 ${fmt(invBenefit)}</strong>
+            </div>
+            <div class="progress-track">
+              <div id="debt-bar-inv" class="progress-fill green" style="width:${Math.round((invBenefit / maxBar) * 100)}%"></div>
+            </div>
+          </div>
+
+          <div id="debt-rec-box" class="${payBetter ? 'callout-amber' : 'callout-green'}">
+            ${payBetter
+              ? `<strong>試算建議（優先提前還款）：</strong>貸款利率 (${data.debtApr.toFixed(1)}%) ≥ 預期報酬 (${data.investReturn.toFixed(1)}%)，建議先還款並善用 BofA Rewards 房貸／HELOC 利率優惠。`
+              : `<strong>試算建議（優先長期投資）：</strong>預期報酬 (${data.investReturn.toFixed(1)}%) 高於貸款利率 (${data.debtApr.toFixed(1)}%)，建議維持正常還款並將每月 ${fmt(data.monthlyFreeCash)} 投入投資組合。`}
+          </div>
+        </div>
+      `;
+
+      // Section 3: Life Plan & Merrill Advisor Routing
+      const advisorAndLifePlan = `
+        <div class="card card-accent">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="title-sm">Merrill 智慧理專導流</span>
+            <span class="badge ${unlocked20k ? 'badge-green' : 'badge-gray'}">${unlocked20k ? '已達 $20K 門檻 ✓' : '未達 $20K 門檻'}</span>
+          </div>
+          <div class="callout-navy" style="margin-bottom:8px;">
+            <strong>外部資金轉入優先順序（避免侵蝕行內存款利差）：</strong><br/>
+            1. 401(k) 轉存 → 2. 外部券商 → 3. 外部銀行 → 4. 最後才動用 BofA 存款
+          </div>
+          <button type="button" class="btn btn-red" style="margin-bottom:8px;" onclick="transferExternal20k()" ${data.externalTransferred ? 'disabled' : ''}>
+            ${data.externalTransferred ? '✓ 已模擬轉入外部資產 $20,000' : '⚡ 模擬轉入外部資產 $20,000（即時觸發升級）'}
+          </button>
+          <button type="button" class="btn btn-navy" onclick="openAdvisorModal()" ${unlocked20k ? '' : 'disabled'}>
+            ${data.advisorBooked ? `✓ 已預約理專（${data.advisorSlot.split('（')[0]}）` : (unlocked20k ? '預約 Merrill 理專諮詢' : '可投資資產達 $20,000 後解鎖預約')}
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="title-sm" style="margin-bottom:8px;">Life Plan 個人化財務目標</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+            <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 10px;">
+              <div class="row-between text-xs" style="margin-bottom:4px;">
+                <strong style="color:var(--navy);">🛡️ 緊急預備金 / 買房頭期款</strong>
+                <span>${Math.min(100, Math.round((data.bofaDeposits / 25000) * 100))}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, Math.round((data.bofaDeposits / 25000) * 100))}%"></div></div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:9px 10px;">
+              <div class="row-between text-xs" style="margin-bottom:4px;">
+                <strong style="color:var(--navy);">🎓 子女教育 (529) / 退休準備 (IRA)</strong>
+                <span>${Math.min(100, Math.round(((data.merrill + data.externalAssets) / 120000) * 100))}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill green" style="width:${Math.min(100, Math.round(((data.merrill + data.externalAssets) / 120000) * 100))}%"></div></div>
+            </div>
+          </div>
+          <a class="ext-link" href="${OFFICIAL_LINKS.lifePlan}" target="_blank" rel="noopener noreferrer">
+            點擊看更多 BofA Life Plan 官方介紹 ↗
+          </a>
+        </div>
+      `;
+
+      return data.age < 35
+        ? c2iSection + debtSection + advisorAndLifePlan
+        : debtSection + advisorAndLifePlan + c2iSection;
+    }
+
+    // =========================================================================
+    // Master Render
+    // =========================================================================
+    function render() {
+      const hdrAge = document.getElementById('header-age-input');
+      const hdrAgeLabel = document.getElementById('header-age-label');
+      if (hdrAge) hdrAge.value = d().age;
+      if (hdrAgeLabel) hdrAgeLabel.textContent = `${d().age}歲`;
+
+      ['accounts', 'credit', 'tasks', 'rewards', 'planning'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn) btn.classList.toggle('active', state.tab === t);
+      });
+
+      const container = document.getElementById('app-scroll');
+      container.scrollTop = 0;
+
+      if (state.tab === 'accounts') container.innerHTML = renderAccountsTab();
+      else if (state.tab === 'credit') container.innerHTML = renderCreditTab();
+      else if (state.tab === 'tasks') container.innerHTML = renderTasksTab();
+      else if (state.tab === 'rewards') container.innerHTML = renderRewardsTab();
+      else container.innerHTML = renderPlanningTab();
+
+      renderEricaBar();
+    }
+
+    window.onload = function () {
+      document.addEventListener('click', () => closeAgePopover());
+      updateWelcomePreview();
+      render();
+    };
+  </script>
+</body>
+</html>
