@@ -742,20 +742,40 @@
       gap: 9px;
       flex-shrink: 0;
       z-index: 20;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .erica-bar:hover {
+      background: linear-gradient(90deg, #E2ECFF 0%, #F8FAFF 100%);
     }
 
     .erica-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--navy), var(--red));
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(1, 33, 105, 0.25);
+    }
+
+    .erica-avatar::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 1.5px solid #FFFFFF;
     }
 
     .erica-content {
@@ -783,17 +803,387 @@
       overflow: hidden;
     }
 
+    .erica-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .erica-cta {
       background: var(--navy);
       color: #FFFFFF;
       border: none;
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 6px 9px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .erica-chat-trigger {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid #93C5FD;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Erica Compliant Chat Bottom Sheet */
+    .erica-chat-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 110;
+    }
+
+    .erica-chat-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .erica-chat-sheet {
+      width: 100%;
+      height: 84%;
+      background: #F8FAFC;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -16px 40px rgba(15, 23, 42, 0.35);
+      animation: slideUpSheet 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .erica-chat-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .erica-compliance-strip {
+      background: #FFFBEB;
+      border-bottom: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .erica-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+    }
+
+    .chat-row.bot {
+      align-self: flex-start;
+    }
+
+    .chat-row.user {
+      align-self: flex-end;
+    }
+
+    .chat-bubble {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .chat-row.bot .chat-bubble {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .chat-row.user .chat-bubble {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-top-right-radius: 4px;
+    }
+
+    .chat-compliance-card {
+      margin-top: 8px;
+      background: #FFF1F3;
+      border: 1px solid #FECDD3;
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: #9F1239;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .chat-scope-card {
+      margin-top: 8px;
+      background: #F0F5FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #1E3A8A;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .chat-action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chat-action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    .chat-action-btn.primary {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .chat-action-btn.secondary {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+    }
+
+    .erica-quick-wrap {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 7px 6px 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .quick-scroll-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .quick-scroll-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .erica-quick-bar {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      cursor: grab;
+      user-select: none;
+      padding: 2px 2px 5px;
+    }
+
+    .erica-quick-bar.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .erica-quick-bar::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .erica-quick-bar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .erica-quick-bar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    .quick-q-chip {
+      border: 1px solid #BFDBFE;
+      background: #EFF6FF;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .quick-q-chip.compliance-test {
+      border-color: #FECDD3;
+      background: #FFF1F3;
+      color: var(--red);
+    }
+
+    .quick-q-chip.scope-test {
+      border-color: #FDE68A;
+      background: #FFFBEB;
+      color: #92400E;
+    }
+
+    .chat-action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    .chat-action-btn.primary {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .chat-action-btn.secondary {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+    }
+
+    .erica-quick-bar {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 8px 10px 4px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .erica-quick-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-q-chip {
+      border: 1px solid #BFDBFE;
+      background: #EFF6FF;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .quick-q-chip.compliance-test {
+      border-color: #FECDD3;
+      background: #FFF1F3;
+      color: var(--red);
+    }
+
+    .erica-input-bar {
+      background: #FFFFFF;
+      padding: 8px 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .erica-input {
+      flex: 1;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      color: var(--text);
+      background: #F8FAFC;
+    }
+
+    .erica-input:focus {
+      border-color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .erica-send-btn {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     /* Bottom Single-Layer 5-Module Navigation */
@@ -847,36 +1237,6 @@
     .nav-btn.active .nav-label {
       color: var(--navy);
       font-weight: 800;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 4px 2px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: color 0.15s;
-    }
-
-    .nav-btn.active {
-      color: var(--red);
-    }
-
-    .nav-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .nav-label {
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
     }
 
     /* Modals */
@@ -1274,6 +1634,39 @@
           </button>
         </div>
       </div>
+
+      <!-- 4. Erica Compliant AI Financial Assistant Bottom Sheet (Zero-API Data-Aware) -->
+      <div class="erica-chat-backdrop" id="erica-chat-modal" onclick="closeEricaChat()">
+        <div class="erica-chat-sheet" onclick="event.stopPropagation()">
+          <div class="erica-chat-header">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div class="erica-avatar" style="width:34px;height:34px;font-size:14px;">E</div>
+              <div>
+                <div style="font-size:14.5px;font-weight:900;line-height:1.2;">Erica 智慧理財助理</div>
+                <div style="font-size:11.5px;opacity:0.88;">數據洞察・只推薦不代作決定</div>
+              </div>
+            </div>
+            <button type="button" style="border:none;background:rgba(255,255,255,0.18);color:#fff;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;" onclick="closeEricaChat()">✕</button>
+          </div>
+
+          <div class="erica-compliance-strip">
+            🛡️ SEC / FINRA 合規防線已啟用：僅依您的帳務數據提供試算與理由說明；不提供個股明牌或保證報酬，複雜投資與節稅將導流至 Merrill 真人理專。
+          </div>
+
+          <div class="erica-chat-body" id="erica-chat-messages"></div>
+
+          <div class="erica-quick-wrap">
+            <button type="button" class="quick-scroll-btn" title="向左滑動" aria-label="向左滑動" onclick="scrollEricaQuick(-150)">‹</button>
+            <div class="erica-quick-bar" id="erica-quick-chips"></div>
+            <button type="button" class="quick-scroll-btn" title="向右滑動" aria-label="向右滑動" onclick="scrollEricaQuick(150)">›</button>
+          </div>
+
+          <form class="erica-input-bar" onsubmit="handleEricaFormSubmit(event)">
+            <input id="erica-chat-input" type="text" class="erica-input" placeholder="問 Erica（例如：退休缺口、先還債或投資、升級條件…）" autocomplete="off" />
+            <button type="submit" class="erica-send-btn">送出</button>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1556,6 +1949,8 @@
       activeTab: 'accounts',
       showAssetEditor: false,
       showAllTiers: false,
+      ericaMessages: [],
+      ericaTyping: false,
       data: generateConditionsForAge(28)
     };
 
@@ -1730,6 +2125,7 @@
 
     function applyPersonaDemo(personaKey, fromWelcomeModal) {
       state.data = buildPersonaDemoData(personaKey);
+      resetEricaChatForProfile();
       if (fromWelcomeModal) {
         updateWelcomePreview();
         showToast(personaKey === 'aaron'
@@ -1774,6 +2170,7 @@
     function setAgeFromInput(rawVal) {
       const age = Math.max(18, Math.min(75, parseInt(rawVal, 10) || 18));
       state.data = generateConditionsForAge(age);
+      resetEricaChatForProfile();
       closeAgePopover();
       render();
       triggerIosPush();
@@ -1783,6 +2180,7 @@
     function randomizeCurrentAge(closePop) {
       const age = d().age;
       state.data = generateConditionsForAge(age);
+      resetEricaChatForProfile();
       if (closePop) closeAgePopover();
       render();
       triggerIosPush();
@@ -1822,6 +2220,7 @@
 
     function resetAllDemo() {
       state.data = generateConditionsForAge(d().age);
+      resetEricaChatForProfile();
       closeInfoModal();
       render();
       showToast('已重設所有模擬數據與任務狀態');
@@ -3203,6 +3602,463 @@
     // =========================================================================
     // Main Render Controller
     // =========================================================================
+    // Constant Non-Intrusive Erica Recommendation Bar & Compliant Chat Engine
+    // =========================================================================
+    function renderEricaBar() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+      const stats = getTaskStats(data);
+      const bar = document.getElementById('erica-bar');
+      if (!bar) return;
+
+      let msg = '';
+      let ctaText = '';
+      let targetTab = 'planning';
+
+      if (data.personaKey === 'jasmine' && !data.externalTransferred) {
+        msg = '理由：存款已超 6 個月生活費且距退休 7 年，轉入 $20K 外部資產即可升上 Preferred Honors (+50% 回饋)！';
+        ctaText = '去升級';
+        targetTab = 'planning';
+      } else if (data.personaKey === 'aaron' && !data.guidedActive) {
+        msg = `理由：目前資產未滿 $30K（僅 +10% 加成），累積池已達 ${fmt(data.pool)}，再存 ${fmt(Math.max(0, 1000 - data.pool))} 即可啟動投資！`;
+        ctaText = '去累積';
+        targetTab = 'planning';
+      } else if (!data.guidedActive && data.pool < 1000 && data.age < 35) {
+        msg = `理由：距離 US$1,000 投資門檻還差 ${fmt(1000 - data.pool, 0)}，轉入待領回饋 ${fmt(data.pendingCashback, 2)} 可加速達標。`;
+        ctaText = '去累積';
+        targetTab = 'planning';
+      } else if (!data.guidedActive && data.pool >= 1000) {
+        msg = '理由：已存滿 US$1,000！完成風險評估與授權即可正式啟用 Guided Investing。';
+        ctaText = '去開通';
+        targetTab = 'planning';
+      } else if (inv.investableTotal >= 20000 && !data.advisorBooked) {
+        msg = `理由：可投資資產已達 ${fmt(inv.investableTotal)}，符合 $20K 理專導流門檻，可預約規劃退休與外部資產轉入。`;
+        ctaText = '約理專';
+        targetTab = 'planning';
+      } else if (!data.trialActive && stats.totalDone < 3) {
+        msg = `理由：再完成 ${3 - stats.totalDone} 項任務（需含 1 項資金型），即可免費試用上一等級回饋加成 1 個月。`;
+        ctaText = '看任務';
+        targetTab = 'tasks';
+      } else {
+        msg = `理由：目前合併資產 ${fmt(tier.total)}（${tier.officialTier.name}），信用卡回饋加成 ${tier.effectiveCardTier.bonusText}。`;
+        ctaText = '看權益';
+        targetTab = 'rewards';
+      }
+
+      bar.onclick = () => openEricaChat();
+      bar.innerHTML = `
+        <div class="erica-avatar">E</div>
+        <div class="erica-content">
+          <div class="erica-tag">
+            <span>Erica 智慧助理</span>
+            <span style="color:var(--muted);font-weight:600;">・點擊對話（合規守護）</span>
+          </div>
+          <div class="erica-msg">${msg}</div>
+        </div>
+        <div class="erica-bar-actions">
+          <button type="button" class="erica-chat-trigger" onclick="event.stopPropagation();openEricaChat();">💬 提問</button>
+          <button type="button" class="erica-cta" onclick="event.stopPropagation();switchTab('${targetTab}');">${ctaText}</button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function resetEricaChatForProfile() {
+      const data = d();
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+      let greeting = '';
+
+      if (data.personaKey === 'aaron') {
+        greeting = `早安 Aaron！我是您的 <strong>Erica 智慧理財助理</strong>。<br/><br/>我已同步讀取您目前的帳戶輪廓：BofA 存款 <strong>${fmt(data.bofaDeposits)}</strong>（${tier.officialTier.name}）、回饋累積池已達 <strong>${fmt(data.pool)} / $1,000</strong>。您可以左右滑動下方快捷問題列，或直接輸入想了解的理財問題！`;
+      } else if (data.personaKey === 'jasmine') {
+        greeting = `早安 Jasmine！我是您的 <strong>Erica 智慧理財助理</strong>。<br/><br/>偵測到您的存款（<strong>${fmt(data.bofaDeposits)}</strong>）已超過 6 個月生活費，且距離 65 歲退休剩 <strong>${data.lpGoalYears} 年</strong>、可投資資產達 <strong>${fmt(inv.investableTotal)}</strong>（已過 $20K 理專門檻）。您可以左右滑動下方快捷列直接體驗試算，或輸入任何理財問題！`;
+      } else {
+        greeting = `您好！我是 <strong>Erica 智慧理財助理</strong>。<br/><br/>目前已同步您的 <strong>${data.age} 歲</strong>財務輪廓：合併資產 <strong>${fmt(tier.total)}</strong>（${tier.officialTier.name}）、信用分數 <strong>${data.creditScore}</strong>。我會以您的實際數據說明建議理由，但絕不替您做決定。歡迎左右滑動下方快捷列提問！`;
+      }
+
+      state.ericaMessages = [
+        { role: 'bot', html: greeting, complianceNote: '', scopeNote: '', actions: [] }
+      ];
+      state.ericaTyping = false;
+    }
+
+    function getEricaQuickChips() {
+      const data = d();
+      if (data.personaKey === 'aaron' || data.age < 35) {
+        return [
+          { label: '怎麼快速存滿 $1,000？', query: '怎麼快速存滿 $1,000 啟動回饋轉投資？' },
+          { label: '先還債還是先投資？', query: '依我的 DTI，應該先還債還是先投資？' },
+          { label: '怎麼拿 $100 薪轉獎勵？', query: '怎麼拿到兩階段 $100 薪轉獎勵與試用升級？' },
+          { label: '怎麼解鎖 1 個月試用？', query: '怎麼解鎖 1 個月試用升級？' },
+          { label: '🛡️ 推薦買哪支股票？', query: '現在該買哪支股票或 ETF 比較穩賺？', chipClass: 'compliance-test' }
+        ];
+      }
+      return [
+        { label: '幫我算退休缺口', query: '幫我試算 65 歲退休缺口與每月應投入金額' },
+        { label: '怎麼升 Preferred Honors？', query: '怎麼升級 Preferred Honors 拿 +50% 回饋？' },
+        { label: '先還房貸還是先投資？', query: '我應該先提前還房貸還是先投資？' },
+        { label: '明年旅遊預算怎麼分？', query: '幫我規劃明年的旅遊預算與投資分配' },
+        { label: '🛡️ 推薦買哪支股票與節稅？', query: '請直接告訴我該買哪支股票，並幫我做複雜退休節稅規劃', chipClass: 'compliance-test' }
+      ];
+    }
+
+    let quickDragMoved = false;
+    function initEricaQuickDrag() {
+      const bar = document.getElementById('erica-quick-chips');
+      if (!bar || bar.dataset.dragInit === '1') return;
+      bar.dataset.dragInit = '1';
+
+      let isDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      bar.addEventListener('mousedown', (e) => {
+        isDown = true;
+        quickDragMoved = false;
+        startX = e.pageX - bar.offsetLeft;
+        startScrollLeft = bar.scrollLeft;
+        bar.classList.add('dragging');
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        bar.classList.remove('dragging');
+        setTimeout(() => { quickDragMoved = false; }, 40);
+      });
+
+      bar.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const x = e.pageX - bar.offsetLeft;
+        const walk = x - startX;
+        if (Math.abs(walk) > 5) quickDragMoved = true;
+        if (quickDragMoved) {
+          e.preventDefault();
+          bar.scrollLeft = startScrollLeft - walk * 1.25;
+        }
+      });
+
+      // Allow desktop mouse wheel to scroll the quick chips horizontally
+      bar.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          bar.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    function scrollEricaQuick(delta) {
+      const bar = document.getElementById('erica-quick-chips');
+      if (bar) bar.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function openEricaChat() {
+      if (!state.ericaMessages || state.ericaMessages.length === 0) {
+        resetEricaChatForProfile();
+      }
+      renderEricaQuickChips();
+      renderEricaChatMessages();
+      const modal = document.getElementById('erica-chat-modal');
+      if (modal) modal.classList.add('open');
+      setTimeout(() => {
+        const body = document.getElementById('erica-chat-messages');
+        if (body) body.scrollTop = body.scrollHeight;
+      }, 60);
+    }
+
+    function closeEricaChat() {
+      const modal = document.getElementById('erica-chat-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function renderEricaQuickChips() {
+      const container = document.getElementById('erica-quick-chips');
+      if (!container) return;
+      const chips = getEricaQuickChips();
+      container.innerHTML = chips.map((c, idx) => `
+        <button type="button" class="quick-q-chip ${c.chipClass || ''}" onclick="sendEricaQuick(${idx})">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function renderEricaChatMessages() {
+      const container = document.getElementById('erica-chat-messages');
+      if (!container) return;
+
+      const msgHtml = state.ericaMessages.map(m => {
+        if (m.role === 'user') {
+          return `
+            <div class="chat-row user">
+              <div class="chat-bubble">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        }
+        const complianceBlock = m.complianceNote
+          ? `<div class="chat-compliance-card"><strong>🛡️ 法遵邊界攔截（SEC / FINRA 規範）：</strong><br/>${m.complianceNote}</div>`
+          : '';
+        const scopeBlock = m.scopeNote
+          ? `<div class="chat-scope-card"><strong>🧭 金融專注防護（Off-topic Scope Guardrail）：</strong><br/>${m.scopeNote}</div>`
+          : '';
+        const actionBlock = (m.actions && m.actions.length > 0)
+          ? `<div class="chat-action-group">
+              ${m.actions.map(a => `
+                <button type="button" class="chat-action-btn ${a.style || 'secondary'}" onclick="ericaChatAction('${a.type}', '${a.target || ''}')">
+                  ${a.label}
+                </button>
+              `).join('')}
+            </div>`
+          : '';
+
+        return `
+          <div class="chat-row bot">
+            <div class="chat-bubble">
+              ${m.html}
+              ${complianceBlock}
+              ${scopeBlock}
+              ${actionBlock}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const typingHtml = state.ericaTyping ? `
+        <div class="chat-row bot">
+          <div class="chat-bubble">
+            <span class="typing-dots">Erica 正在檢視您的帳務數據與合規邊界⋯</span>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = msgHtml + typingHtml;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendEricaQuick(index) {
+      if (quickDragMoved) return;
+      const chips = getEricaQuickChips();
+      const item = chips[index];
+      if (!item) return;
+      pushEricaQuery(item.query);
+    }
+
+    function handleEricaFormSubmit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('erica-chat-input');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      pushEricaQuery(text);
+    }
+
+    function pushEricaQuery(queryText) {
+      if (state.ericaTyping) return;
+      state.ericaMessages.push({ role: 'user', text: queryText });
+      state.ericaTyping = true;
+      renderEricaChatMessages();
+
+      setTimeout(() => {
+        const reply = generateCompliantEricaReply(queryText);
+        state.ericaTyping = false;
+        state.ericaMessages.push({
+          role: 'bot',
+          html: reply.html,
+          complianceNote: reply.complianceNote || '',
+          scopeNote: reply.scopeNote || '',
+          actions: reply.actions || []
+        });
+        renderEricaChatMessages();
+      }, 420);
+    }
+
+    function ericaChatAction(type, target) {
+      closeEricaChat();
+      if (type === 'tab' && target) {
+        switchTab(target);
+      } else if (type === 'advisor') {
+        switchTab('planning');
+        setTimeout(() => openAdvisorModal(), 120);
+      }
+    }
+
+    // Deterministic, Zero-Hallucination Compliant Advisory Engine
+    function generateCompliantEricaReply(rawQuery) {
+      const q = rawQuery.toLowerCase();
+      const data = d();
+      const tier = getTierInfo(data);
+      const inv = getInvestableBreakdown(data);
+      const stats = getTaskStats(data);
+      const dti = data.annualIncome > 0 ? (data.debtAmount / data.annualIncome) : 0;
+      const currentReserve = data.merrill + inv.excessDeposits;
+      const lpGap = Math.max(0, data.lpGoalAmount - currentReserve);
+      const lpMonthlyNeed = Math.ceil(lpGap / (data.lpGoalYears * 12));
+
+      // 1. Strict Compliance Guardrail (Individual stocks, guarantees, tax legal advice, unauthorized trading)
+      if (/股票|明牌|買哪|買什麼|標的|etf推薦|穩賺|保證|代操|幫我買|幫我下單|節稅|避稅|報稅|台積|nvda|spy|qqq/.test(q)) {
+        if (inv.investableTotal >= 20000) {
+          return {
+            html: `感謝您的提問！這項需求涉及<strong>個別有價證券選擇或進階稅務配置</strong>，超出數位助理的服務範圍。<br/><br/>不過好消息是，您目前的可投資資產為 <strong>${fmt(inv.investableTotal)}</strong>（已超過 US$20,000 門檻），符合 <strong>${inv.investableTotal >= 250000 ? 'Merrill Wealth Management 專屬理專' : 'Merrill Edge 理專團隊'}</strong> 資格，可直接由持照真人理專為您說明配置方案與外部 401(k) 轉存規劃。`,
+            complianceNote: '依美國 SEC / FINRA 規範，Erica 不得提供個股買賣建議、保證投資報酬，亦不得在未經法定風險評估與書面授權下代客執行交易。所有複雜商品一律交由 Merrill 持照理專說明。',
+            actions: [
+              { label: '一鍵預約 Merrill 真人理專諮詢 →', type: 'advisor', style: 'primary' },
+              { label: '前往「規劃」檢視外部資產轉入順序', type: 'tab', target: 'planning', style: 'secondary' }
+            ]
+          };
+        }
+        return {
+          html: `感謝您的提問！這項需求涉及<strong>個別標的挑選或進階配置</strong>，依規範我無法提供個股明牌或保證收益。<br/><br/>目前您的可投資資產為 <strong>${fmt(inv.investableTotal)}</strong>（尚未達 US$20,000 理專門檻）。為確保風險控管，Erica 不主動推銷線上自助選股，建議先透過 <strong>Cashback-to-Investment</strong> 累積至 US$1,000，完成風險承受度評估與授權後，交由 <strong>Merrill Guided Investing</strong> 專業投組管理。`,
+          complianceNote: '依銀行與券商分業及 SEC / FINRA 規範，未達門檻且未完成風險屬性評估前不執行任何證券交易，Erica 僅提供規則說明與本金累積建議。',
+          actions: [
+            { label: '前往「規劃」查看 US$1,000 合規累積進度 →', type: 'tab', target: 'planning', style: 'primary' }
+          ]
+        };
+      }
+
+      // 2. Retirement / Education / Home Goal Gap
+      if (/退休|缺口|life plan|目標|529|教育|買房|頭期款/.test(q)) {
+        const goalLabel = data.lpGoalType === 'retire'
+          ? `退休目標（預計 ${data.age + data.lpGoalYears} 歲退休，距今 ${data.lpGoalYears} 年）`
+          : (data.lpGoalType === 'edu' ? `子女教育 529 目標（${data.lpGoalYears} 年）` : `購屋頭期款目標（${data.lpGoalYears} 年）`);
+        return {
+          html: `依您的 <strong>${goalLabel}</strong> 試算結果如下：<br/>• 目標金額：<strong>${fmt(data.lpGoalAmount)}</strong><br/>• 目前可用儲備（Merrill ＋ 超過 6 個月生活費之存款）：<strong>${fmt(currentReserve)}</strong><br/>• 資金缺口：<strong>${fmt(lpGap)}</strong><br/>• <strong>推薦理由：</strong>若要在 ${data.lpGoalYears} 年內補足缺口，建議每月投入約 <strong>${fmt(lpMonthlyNeed)}</strong>。${dti > 1 ? '<br/><br/>⚠️ 另提醒您的 DTI 為 ' + dti.toFixed(2) + 'x，建議投入前先完成負債健檢。' : ''}`,
+          actions: [
+            { label: '前往「規劃」微調目標與缺口試算 →', type: 'tab', target: 'planning', style: 'primary' }
+          ]
+        };
+      }
+
+      // 3. Debt vs Invest / DTI
+      if (/負債|房貸|還款|還債|dti|貸款|利率/.test(q)) {
+        const payBen = Math.round(data.monthlyFreeCash * 12 * (data.debtApr / 100));
+        const invBen = Math.round(data.monthlyFreeCash * 12 * (data.investReturn / 100));
+        const advisePay = data.debtApr >= data.investReturn;
+        return {
+          html: `我已檢視您的負債結構：<br/>• 總負債餘額：<strong>${fmt(data.debtAmount)}</strong>（年收入 ${fmt(data.annualIncome)}，<strong>DTI = ${dti.toFixed(2)}x</strong>）<br/>• 平均負債利率 <strong>${data.debtApr}%</strong> vs. 假設長期投資報酬 <strong>${data.investReturn}%</strong><br/>• 每月閒置資金 ${fmt(data.monthlyFreeCash)}：提前還款年省約 <strong>${fmt(payBen)}</strong>，投資預期年增約 <strong>${fmt(invBen)}</strong>。<br/><br/><strong>推薦理由：</strong>${advisePay ? '目前負債利率高於預期投資報酬，建議<strong>優先償還高息負債</strong>，同時可透過會員等級爭取房貸 / HELOC 利率優惠。' : '目前預期投資報酬略高於負債利率，建議維持正常還款節奏，並將餘裕資金配置於長期退休資產。'}`,
+          actions: [
+            { label: '前往「規劃」操作負債健檢滑桿 →', type: 'tab', target: 'planning', style: 'primary' }
+          ]
+        };
+      }
+
+      // 4. Cashback-to-Investment / $1,000 / Management Fee
+      if (/1000|1,000|回饋轉投資|累積池|管理費|guided/.test(q)) {
+        if (data.guidedActive) {
+          const moFee = data.feeSimAum * tier.officialTier.fee / 12;
+          return {
+            html: `您的 <strong>Merrill Guided Investing</strong> 已正式運作中！<br/>• 開通後不再受 US$1,000 門檻限制，後續回饋（目前待轉 <strong>${fmt(data.pendingCashback, 2)}</strong>）可直接持續滾入。<br/>• 您目前的正式等級為 <strong>${tier.officialTier.name}</strong>，適用年管理費率為 <strong>${tier.officialTier.feeText}</strong>（依資產 ${fmt(data.feeSimAum)} 試算，每月扣收約 <strong>${fmt(moFee, 2)}</strong>）。`,
+            actions: [
+              { label: '前往「規劃」試算每月管理費 →', type: 'tab', target: 'planning', style: 'primary' }
+            ]
+          };
+        }
+        const gap = Math.max(0, 1000 - data.pool);
+        return {
+          html: `您的 <strong>Cashback-to-Investment</strong> 累積進度如下：<br/>• 目前現金累積池：<strong>${fmt(data.pool)} / $1,000</strong>（還差 <strong>${fmt(gap)}</strong>）<br/>• 待轉入信用卡回饋：<strong>${fmt(data.pendingCashback, 2)}</strong>；每月固定儲蓄設定：<strong>${fmt(data.monthlySave)}</strong>。<br/><br/><strong>合規說明：</strong>未滿 US$1,000 前資金保留於既有 BofA 帳戶作為現金不交易；存滿後引導完成風險評估與授權即可啟動 Guided Investing（優惠前年費 0.45%）。`,
+          actions: [
+            { label: '前往「規劃」加速累積至 $1,000 →', type: 'tab', target: 'planning', style: 'primary' }
+          ]
+        };
+      }
+
+      // 5. Tier Upgrade / Preferred Honors / Trial / Lifestyle Card
+      if (/升級|等級|honors|plus|試用|加成|生活風格|回饋/.test(q)) {
+        const nextDesc = tier.nextTier
+          ? `距離下一級 <strong>${tier.nextTier.name} (${tier.nextTier.bonusText})</strong> 還差 <strong>${fmt(tier.gap)}</strong>（以三個月合併平均餘額計算）。`
+          : '您已達最高等級 <strong>Premier (+75%)</strong>！';
+        return {
+          html: `您目前的正式等級為 <strong>${tier.officialTier.name} (${tier.officialTier.bonusText})</strong>，合併資產 <strong>${fmt(tier.total)}</strong>。${nextDesc}<br/><br/><strong>兩條加速路徑：</strong><br/>1. <strong>短期試用升級</strong>：完成 3 項任務（須含 1 項資金型，目前已完成 ${stats.totalDone}/3 項、資金型 ${stats.fundingDone}/1 項）即可試用上一等級刷卡加成 1 個月（每年最多 3 次，不含訂閱折抵）。<br/>2. <strong>外部資產集中</strong>：將外部 ${fmt(data.externalAssets)} 轉入 Merrill，升級後生活風格卡旅遊餐飲回饋將同步大幅放大！`,
+          actions: [
+            { label: '前往「任務」解鎖 1 個月試用升級 →', type: 'tab', target: 'tasks', style: 'primary' },
+            { label: '前往「權益」查看各等級福利比較', type: 'tab', target: 'rewards', style: 'secondary' }
+          ]
+        };
+      }
+
+      // 6. Direct Deposit / Youth Salary
+      if (/薪轉|100|20|80|safebalance|debit|存錢/.test(q)) {
+        return {
+          html: `為您整理 <strong>青年薪轉與自動儲蓄機制</strong>：<br/>• <strong>第一階段（+$20）</strong>：首次單月合格薪轉達 $1,000 以上（${data.ddStage1 ? '已完成 ✓' : '待完成'}）。<br/>• <strong>第二階段（+$80）</strong>：連續 3 個月薪轉 $1,000+，且每月以 BofA Debit 刷滿 10 筆（${data.ddStage2 ? '已完成 ✓' : '待完成'}）。<br/>• <strong>薪資自動分配</strong>：目前設定消費 ${data.allocSpend}% / 儲蓄 ${data.allocSave}% / 投資 ${data.allocInvest}%，幫助您把薪轉留存轉化為資產！`,
+          actions: [
+            { label: '前往「帳戶」管理薪轉獎勵與自動分配 →', type: 'tab', target: 'accounts', style: 'primary' }
+          ]
+        };
+      }
+
+      // 7. Advisor / External Asset Transfer / 401k
+      if (/理專|預約|外部資產|401|轉入|6free/.test(q)) {
+        const ok20k = inv.investableTotal >= 20000;
+        return {
+          html: `您目前的可投資資產為 <strong>${fmt(inv.investableTotal)}</strong>（閒置存款 ${fmt(inv.excessDeposits)} ＋ Merrill ${fmt(data.merrill)} ＋ 外部資產 ${fmt(data.externalAssets)}）。<br/><br/>• <strong>門檻判定：</strong>${ok20k ? (inv.investableTotal >= 250000 ? '已達 $250K 專屬理專門檻！' : '已達 $20K Merrill Edge 理專團隊門檻！') : '尚未達 $20K 門檻，建議先累積資產。'}<br/>• <strong>轉入優先順序：</strong>理專將優先協助 <strong>1. 401(k) 轉存 → 2. 外部券商 → 3. 外部銀行</strong>，避免動用既有 BofA 活存。<br/>• <strong>優惠區分：</strong>線上自助版享優惠碼 <strong>6FREE</strong> 免 6 個月管理費；含理專版則提供真人財務規劃諮詢。`,
+          actions: ok20k
+            ? [{ label: '立即預約 Merrill 理專諮詢 →', type: 'advisor', style: 'primary' }]
+            : [{ label: '前往「規劃」查看資產累積進度 →', type: 'tab', target: 'planning', style: 'secondary' }]
+        };
+      }
+
+      // 8. Travel Budget
+      if (/旅遊|預算|出國|百貨/.test(q)) {
+        const moTravel = Math.round(data.travelBudget / 12);
+        return {
+          html: `我偵測到您過去一年旅遊相關消費約 <strong>${fmt(data.travelLastYear)}</strong>。<br/>依您目前設定的明年旅遊預算 <strong>${fmt(data.travelBudget)}</strong>，每月只需專款提撥 <strong>${fmt(moTravel)}</strong>，仍可保留 <strong>${fmt(Math.max(0, data.monthlyFreeCash - moTravel))} / 月</strong> 投入長期退休或投資規劃，兼顧生活品質與資產成長！`,
+          actions: [
+            { label: '前往「規劃」調整年度旅遊預算 →', type: 'tab', target: 'planning', style: 'primary' }
+          ]
+        };
+      }
+
+      // 9. Off-Topic Guardrail A: Appearance / Compliments / Flirting (e.g., "我長得漂亮嗎")
+      if (/漂亮|帥|美嗎|好看|可愛|正嗎|顏值|愛我|喜歡我|交往|結婚|單身|男友|女友/.test(q)) {
+        return {
+          html: `哈哈，雖然我是數位助理看不到您的外貌，但在我眼裡，<strong>懂得主動關心自己財務未來的人最有魅力！</strong>✨<br/><br/>不過身為 Bank of America 的專業金融助理，我的專長還是幫您把存款、信用卡回饋與投資資產打理得漂漂亮亮。要不要先看看您目前（<strong>${tier.officialTier.name}</strong>）的升級進度？`,
+          scopeNote: '為維持銀行級專業度與避免不當互動，Erica 遇到外貌或私人閒聊會禮貌幽默回應，並主動引導回核心理財服務。',
+          actions: [
+            { label: '查看我的資產與等級進度 →', type: 'tab', target: 'accounts', style: 'secondary' }
+          ]
+        };
+      }
+
+      // 10. Off-Topic Guardrail B: Dining / Food (Playful bridge to 3% Dining / Lifestyle rewards)
+      if (/吃什麼|午餐|晚餐|早餐|宵夜|餐廳|美食|好餓|餓了|飲料|咖啡/.test(q)) {
+        return {
+          html: `今天吃什麼交給您的味蕾決定，但我可以幫您決定<strong>怎麼刷最划算</strong>！🍽️<br/><br/>提醒您：使用 Customized Cash（自選 3% 餐飲）或生活風格卡（餐飲 2x 點數）搭配您目前的 <strong>${tier.effectiveCardTier.name} (${tier.effectiveCardTier.bonusText})</strong> 加成，每頓美食都能幫未來的投資本金多存一點回饋！`,
+          scopeNote: 'Erica 將日常用餐話題自然連結至 BofA 餐飲回饋權益，不提供非金融領域的主觀推薦。',
+          actions: [
+            { label: '前往「信用卡」查看餐飲回饋加成 →', type: 'tab', target: 'cards', style: 'secondary' }
+          ]
+        };
+      }
+
+      // 11. Off-Topic Guardrail C: Polite Greetings / Identity / Thanks
+      if (/^(嗨|哈囉|你好|您好|早安|午安|晚安|hi|hello|hey|謝謝|感謝|你是誰|你叫什麼)/.test(q)) {
+        return {
+          html: `您好！我是 Bank of America 的 <strong>Erica 智慧理財助理</strong> 😊<br/><br/>我可以即時依據您的帳務數據（目前合併資產 <strong>${fmt(tier.total)}</strong>、${tier.officialTier.name}），協助您試算退休缺口、比較先還房貸或先投資、追蹤 US$1,000 回饋轉投資進度，並在符合門檻時為您預約 Merrill 理專。歡迎左右滑動下方快捷列開始體驗！`,
+          actions: []
+        };
+      }
+
+      // 12. Off-Topic Guardrail D: Weather / Jokes / Random Non-Financial Topics & Safe Fallback
+      return {
+        html: `不好意思，這個問題超出了我的金融服務範圍喔！😅<br/><br/>為了確保資訊準確與銀行級合規，<strong>Erica 專注於協助您處理 BofA 帳戶、信用卡回饋、Life Plan 目標與 Merrill 投資規劃</strong>，不參與一般生活閒聊、天氣笑話或非金融議題。<br/><br/>目前您的即時摘要：合併資產 <strong>${fmt(tier.total)}</strong>（${tier.officialTier.name}）、DTI <strong>${dti.toFixed(2)}x</strong>。歡迎左右滑動下方的快捷問題列直接體驗！`,
+        scopeNote: 'Off-topic 範圍防護已觸發：嚴格鎖定金融服務領域（Domain-Restricted），防止 AI 離題、產生幻覺或回覆與銀行業務無關之內容。',
+        actions: [
+          { label: '前往「規劃」查看個人化試算總覽 →', type: 'tab', target: 'planning', style: 'secondary' }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // Main Render Controller
+    // =========================================================================
     function render() {
       const ageBadge = document.getElementById('header-age-text');
       if (ageBadge) ageBadge.textContent = `${d().age}歲`;
@@ -3227,6 +4083,8 @@
 
     window.onload = function () {
       updateWelcomePreview();
+      resetEricaChatForProfile();
+      initEricaQuickDrag();
       render();
     };
   </script>
